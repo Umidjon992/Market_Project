@@ -66,7 +66,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 To log in, use the DummyJSON demo account shown on the Login page.
 
-Run the tests (cart, favorites, orders and checkout form logic):
+Run the tests (cart, favorites, orders and form validation logic):
 
 ```bash
 npm test
@@ -98,6 +98,7 @@ src/
                   and saving to the browser in index.js
   api/            all requests to DummyJSON (client, products, auth)
   hooks/          useProducts: the catalogue, loaded once for all pages
+                  useForm: values, errors and field props of a form
   lib/            storage.js: safe localStorage / sessionStorage helpers;
                   cart.js: cart count, total and price formatting
   styles/         global styles
@@ -112,6 +113,7 @@ Where to look:
 | the header or footer                 | `src/components/layout/`      |
 | how a product card looks             | `src/components/products/`    |
 | cart, favorites or orders logic      | `src/store/reducers/`         |
+| the rules of a form                  | `orderForm.js`, `messageForm.js`, `accountForm.js` next to the page |
 | where data comes from                | `src/api/`                    |
 
 ---

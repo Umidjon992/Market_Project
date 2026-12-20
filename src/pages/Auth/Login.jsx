@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { TextField, Button, Alert } from "@mui/material";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import { Alert, Button, TextField } from "@mui/material";
 import { ApiError } from "@/api/client";
 import { login } from "@/api/auth";
 import { loginUser } from "@/store/actions";
+import { useForm } from "@/hooks/useForm";
 import styles from "./Auth.module.css";
 
 const Login = () => {
@@ -12,15 +13,11 @@ const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({ username: "", password: "" });
-  const [error, setError] = useState("");
+  const form = useForm({ username: "", password: "" });
+  const [error, setError] = useState(""); // answer of the server
   const [loading, setLoading] = useState(false);
 
   if (user) return <Navigate to="/" replace />;
-
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -28,11 +25,11 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const user = await login({
-        username: form.username.trim(),
-        password: form.password,
+      const loggedIn = await login({
+        username: form.values.username.trim(),
+        password: form.values.password,
       });
-      dispatch(loginUser(user));
+      dispatch(loginUser(loggedIn));
       navigate("/");
     } catch (e) {
       setError(
@@ -56,22 +53,16 @@ const Login = () => {
 
           <TextField
             required
-            fullWidth
             label="Username"
-            name="username"
             autoComplete="username"
-            value={form.username}
-            onChange={handleChange}
+            {...form.field("username")}
           />
           <TextField
             required
-            fullWidth
             label="Password"
-            name="password"
             type="password"
             autoComplete="current-password"
-            value={form.password}
-            onChange={handleChange}
+            {...form.field("password")}
           />
 
           <Button
@@ -89,7 +80,7 @@ const Login = () => {
         </form>
 
         <p className={styles.switch}>
-          Don't have an account? <Link to="/register">Register</Link>
+          Don&apos;t have an account? <Link to="/register">Register</Link>
         </p>
       </div>
     </div>

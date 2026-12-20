@@ -2,6 +2,7 @@ import { Button } from "@mui/material";
 import { Link, Navigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { logoutUser } from "@/store/actions";
+import { formatPrice } from "@/lib/cart";
 import styles from "./Profile.module.css";
 
 const formatDate = (iso) =>
@@ -69,7 +70,7 @@ const Profile = () => {
                 <span>
                   {item.title} × {item.qty}
                 </span>
-                <span>${(item.price * item.qty).toFixed(2)}</span>
+                <span>{formatPrice(item.price * item.qty)}</span>
               </div>
             ))}
 
@@ -77,7 +78,7 @@ const Profile = () => {
               <span>
                 {order.city}, {order.address} · {order.payment}
               </span>
-              <b>${order.total}</b>
+              <b>{formatPrice(order.total)}</b>
             </div>
           </div>
         ))

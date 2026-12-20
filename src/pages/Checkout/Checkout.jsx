@@ -3,6 +3,7 @@ import { Link, Navigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Button } from "@mui/material";
 import { addOrder, clearCart } from "@/store/actions";
+import { useForm } from "@/hooks/useForm";
 import { formatPrice, getCartTotal } from "@/lib/cart";
 import { buildOrder, getInitialForm, validate } from "./orderForm";
 import CheckoutForm from "./CheckoutForm";
@@ -16,26 +17,21 @@ const Checkout = () => {
   const user = useSelector((state) => state.auth);
   const dispatch = useDispatch();
 
-  const [form, setForm] = useState(() => getInitialForm(user));
-  const [errors, setErrors] = useState({});
+  const form = useForm(getInitialForm(user), validate);
   const [order, setOrder] = useState(null); // set once the order is placed
 
   const total = getCartTotal(cart);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm({ ...form, [name]: value });
-    setErrors({ ...errors, [name]: undefined });
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!form.check()) return;
 
-    const found = validate(form);
-    setErrors(found);
-    if (Object.keys(found).length > 0) return;
-
-    const newOrder = buildOrder({ form, items: cart, total, user });
+    const newOrder = buildOrder({
+      form: form.values,
+      items: cart,
+      total,
+      user,
+    });
     setOrder(newOrder);
     dispatch(addOrder(newOrder));
     dispatch(clearCart());
@@ -58,9 +54,7 @@ const Checkout = () => {
           <h2>Delivery details</h2>
           <CheckoutForm
             form={form}
-            errors={errors}
             submitLabel={`Place order · ${formatPrice(total)}`}
-            onChange={handleChange}
             onSubmit={handleSubmit}
           />
         </div>

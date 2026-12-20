@@ -1,38 +1,23 @@
-/* Two columns: a scrolling list of items and a summary that stays put */
+/* Two columns: the items scroll with the page, the summary stays in view */
 .wrapper {
   display: flex;
+  align-items: flex-start;
   gap: 25px;
   width: 90%;
-  height: 78.7vh;
+  max-width: 1200px;
   margin: 0 auto;
   padding-top: 90px;
 }
 
 .items {
-  width: 60%;
-  max-height: 100%;
-  padding-right: 10px;
-  overflow-y: auto;
-}
-
-.items::-webkit-scrollbar {
-  width: 8px;
-}
-
-.items::-webkit-scrollbar-thumb {
-  border-radius: 10px;
-  background-color: #c1c1c1;
-}
-
-.items::-webkit-scrollbar-track {
-  background: transparent;
+  flex: 3;
+  min-width: 0;
 }
 
 .summary {
   position: sticky;
   top: 90px;
-  width: 40%;
-  height: fit-content;
+  flex: 2;
   padding: 20px;
   border-radius: 12px;
   background: #fff;
@@ -86,8 +71,7 @@
 
 /* Empty cart */
 .empty {
-  height: 78.7vh;
-  padding-top: 80px;
+  padding: 160px 20px 60px;
   text-align: center;
 }
 
@@ -107,21 +91,8 @@
 @media (max-width: 768px) {
   .wrapper {
     flex-direction: column;
+    align-items: stretch;
     gap: 15px;
-    height: auto;
-    min-height: 78.7vh;
-    padding-bottom: 30px;
-  }
-
-  .items,
-  .summary {
-    width: 100%;
-  }
-
-  .items {
-    max-height: none;
-    padding-right: 0;
-    overflow-y: visible;
   }
 
   .summary {
@@ -144,7 +115,7 @@
   }
 
   .empty {
-    padding: 100px 20px 0;
+    padding-top: 120px;
   }
 
   .emptyTitle {
