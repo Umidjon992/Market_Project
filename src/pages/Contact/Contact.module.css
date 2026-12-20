@@ -1,7 +1,7 @@
 /* The page is grey down to the footer, with no white strip in between */
 .page {
   margin-bottom: -40px;
-  background: #f5f7fb;
+  background: var(--bg-soft);
 }
 
 .container {
@@ -15,7 +15,7 @@
   margin-bottom: 26px;
   padding-bottom: 12px;
   font-size: 28px;
-  color: #0d1b3e;
+  color: var(--text-strong);
 }
 
 .heading::after {
@@ -26,7 +26,7 @@
   width: 40px;
   height: 3px;
   border-radius: 2px;
-  background: #1976d2;
+  background: var(--primary);
 }
 
 .grid {
@@ -52,9 +52,9 @@
   align-items: center;
   gap: 16px;
   padding: 18px 20px;
-  border: 1px solid #e8edf5;
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: #fff;
+  background: var(--surface);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -71,8 +71,8 @@
   width: 46px;
   height: 46px;
   border-radius: 12px;
-  background: #e3f0ff;
-  color: #1565c0;
+  background: var(--surface-2);
+  color: var(--primary-dark);
 }
 
 .infoCard h3 {
@@ -81,20 +81,20 @@
   font-weight: 600;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #6b7a90;
+  color: var(--text-muted);
 }
 
 .infoCard p,
 .infoCard a {
   font-size: 16px;
   line-height: 1.5;
-  color: #0d1b3e;
+  color: var(--text-strong);
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
 .infoCard a:hover {
-  color: #1976d2;
+  color: var(--primary);
   text-decoration: underline;
 }
 
@@ -102,7 +102,7 @@
 .form {
   padding: 34px;
   border-radius: 16px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 10px 30px rgba(13, 27, 62, 0.08);
 }
 
@@ -124,9 +124,9 @@
 
 .faq .faqItem {
   margin-bottom: 10px;
-  border: 1px solid #e8edf5;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
 }
 
 /* MUI draws a line above each item; the border replaces it */
@@ -136,13 +136,13 @@
 
 .question {
   font-weight: 600;
-  color: #0d1b3e;
+  color: var(--text-strong);
 }
 
 .faq .answer {
   padding-top: 0;
   line-height: 1.7;
-  color: #5d6c82;
+  color: var(--text-muted);
 }
 
 @media (max-width: 900px) {

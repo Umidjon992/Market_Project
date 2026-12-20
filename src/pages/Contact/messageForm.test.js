@@ -23,9 +23,9 @@ describe("messageForm", () => {
   });
 
   it("tells a missing email from a wrong one", () => {
-    expect(validate({ ...filled, email: " " }).email).toBe("Enter your email");
+    expect(validate({ ...filled, email: " " }).email).toBe("errors.emailEmpty");
     expect(validate({ ...filled, email: "test@example" }).email).toBe(
-      "This email does not look right",
+      "errors.email",
     );
   });
 

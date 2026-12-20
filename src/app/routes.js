@@ -28,22 +28,23 @@ const About = lazy(pages.About);
 const Contact = lazy(pages.Contact);
 const NotFound = lazy(pages.NotFound);
 
-// The address of every page, and the title shown on its browser tab.
+// The address of every page, and the title shown on its browser tab
+// (a key of the dictionaries in src/i18n).
 // Home shows just the site name; a product page sets its own title from
 // the product name.
 export const routes = [
   { path: "/", Component: Home },
-  { path: "/product", Component: Catalog, title: "Products" },
+  { path: "/product", Component: Catalog, title: "title.products" },
   { path: "/product/:id", Component: ProductPage },
-  { path: "/cart", Component: Cart, title: "Cart" },
-  { path: "/checkout", Component: Checkout, title: "Checkout" },
-  { path: "/favorites", Component: Favorites, title: "Favorites" },
-  { path: "/profile", Component: Profile, title: "Profile" },
-  { path: "/login", Component: Login, title: "Login" },
-  { path: "/register", Component: Register, title: "Register" },
-  { path: "/about", Component: About, title: "About" },
-  { path: "/contact", Component: Contact, title: "Contact" },
-  { path: "*", Component: NotFound, title: "Page not found" },
+  { path: "/cart", Component: Cart, title: "title.cart" },
+  { path: "/checkout", Component: Checkout, title: "title.checkout" },
+  { path: "/favorites", Component: Favorites, title: "title.favorites" },
+  { path: "/profile", Component: Profile, title: "title.profile" },
+  { path: "/login", Component: Login, title: "title.login" },
+  { path: "/register", Component: Register, title: "title.register" },
+  { path: "/about", Component: About, title: "title.about" },
+  { path: "/contact", Component: Contact, title: "title.contact" },
+  { path: "*", Component: NotFound, title: "title.notFound" },
 ];
 
 // Download the most visited pages in the background after the first paint,

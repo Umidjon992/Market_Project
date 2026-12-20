@@ -20,7 +20,7 @@
   flex: 2;
   padding: 20px;
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 3px 12px rgb(0 0 0 / 0.1);
 }
 
@@ -32,7 +32,7 @@
   margin-bottom: 15px;
   padding: 15px;
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
 }
 
@@ -56,17 +56,17 @@
 .price {
   font-size: 17px;
   font-weight: bold;
-  color: #008000;
+  color: var(--success);
 }
 
 .qty {
   font-size: 15px;
-  color: #555;
+  color: var(--text-muted);
 }
 
 .item .remove {
   align-self: flex-start;
-  color: #c62828;
+  color: var(--danger);
 }
 
 /* Empty cart */
@@ -79,12 +79,12 @@
   margin-bottom: 10px;
   font-size: 70px;
   font-weight: 800;
-  color: rgb(42, 42, 180);
+  color: var(--accent);
 }
 
 .emptyText {
   font-size: 20px;
-  color: #555;
+  color: var(--text-muted);
 }
 
 /* Phones: the items and the summary go one under another */
@@ -125,4 +125,20 @@
   .emptyText {
     font-size: 17px;
   }
+}
+
+.info h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.info h3 a:hover {
+  color: var(--primary);
+}
+
+/* "No more in stock" under the quantity buttons */
+.stockNote {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
 }

@@ -61,7 +61,7 @@ describe("orderForm", () => {
     expect(order.username).toBe("emily");
     expect(order.name).toBe("Test User");
     expect(order.total).toBe("200.00");
-    expect(order.payment).toBe("Card on delivery");
+    expect(order.payment).toBe("card");
     expect(order.items).toEqual([
       { id: 1, title: "Phone", price: 100, qty: 2, thumbnail: "p.png" },
     ]);

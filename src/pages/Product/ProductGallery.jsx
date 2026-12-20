@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { useT } from "@/i18n";
 import styles from "./ProductPage.module.css";
 
 // The big picture with small ones under it to switch between
 const ProductGallery = ({ product }) => {
+  const t = useT();
   const images = product.images || [];
   const [selected, setSelected] = useState(null);
   const current = selected || images[0] || product.thumbnail;
@@ -13,6 +15,8 @@ const ProductGallery = ({ product }) => {
         className={styles.detailsLeftImg}
         src={selected || product.thumbnail}
         alt={product.title}
+        width="500"
+        height="500"
       />
 
       {images.length > 1 && (
@@ -21,7 +25,7 @@ const ProductGallery = ({ product }) => {
             <button
               key={src}
               type="button"
-              aria-label={`Show image ${i + 1}`}
+              aria-label={t("product.showImage", { number: i + 1 })}
               className={
                 src === current
                   ? `${styles.thumb} ${styles.thumbActive}`
@@ -29,7 +33,7 @@ const ProductGallery = ({ product }) => {
               }
               onClick={() => setSelected(src)}
             >
-              <img src={src} alt="" />
+              <img src={src} alt="" width="60" height="60" loading="lazy" />
             </button>
           ))}
         </div>

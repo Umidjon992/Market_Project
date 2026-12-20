@@ -12,21 +12,24 @@
 
 ## ✨ Features
 
-* **🏠 Home page:** popular categories and the top rated products.
+* **🏠 Home page:** popular categories, the top rated products and the products you viewed recently.
 * **🛍️ Catalogue:** all products from the API, shown 20 at a time with a "Show more" button.
-* **🔎 Search, categories and sorting:** filter products by title and category, sort by price or rating; the filters are kept in the page address.
+* **🔎 Search and filters:** search by name or brand, filter by category, price, rating, brand and stock, sort by price, rating or discount; everything is kept in the page address.
+* **🏷️ Product cards:** discount badge with the old price, and an "Add to cart" button right on the card.
 * **📄 Product page:** image gallery, rating, stock, delivery info, reviews and similar products; choose a quantity and "Add to Cart".
-* **🛒 Cart and checkout:** change quantities, keep the cart after a page reload, fill in delivery details and get an order confirmation.
-* **👤 Login and Register:** forms with validation, using the DummyJSON demo auth.
+* **🛒 Cart and checkout:** quantities are limited by the stock, emptying the cart asks first, the cart survives a reload and follows other open tabs; checkout needs a login and ends with an order confirmation.
+* **👤 Login and Register:** forms with validation. New accounts are saved in the browser (only a hash of the password), so they can log in again; the DummyJSON demo accounts work too.
 * **❤️ Favorites:** save products with the heart button and find them on the Favorites page.
 * **🧾 Profile:** account details and the history of orders placed in this browser.
-* **📱 Responsive header:** burger menu on small screens.
+* **🌙 Dark theme and 🌐 two languages:** switches in the header; English and Russian interface (product names and descriptions come from the API in English).
+* **📱 Responsive header:** burger menu on small screens, closes with Esc.
 
 ### Demo limitations
 
-* Registration is not saved on a server, so a registered user cannot log in again later.
+* Registration is saved in the browser only: an account made here does not exist on another device.
 * Checkout shows a confirmation screen, but no order is sent anywhere.
 * The contact form does not send messages.
+* Link previews (Open Graph) are the same for every page: without a server the product pages cannot have their own.
 
 ---
 
@@ -36,9 +39,10 @@
 | :--- | :--- |
 | **React 19 + Vite** | UI and build tool |
 | **React Router** | Pages and navigation |
-| **Redux Toolkit** | Cart and user state |
+| **Redux Toolkit** | Cart, user, favorites, orders and settings |
 | **MUI** | UI components |
 | **Motion** | Header animation |
+| **Vitest + Testing Library** | Unit and interface tests |
 | **Vercel** | Deployment |
 
 ---
@@ -66,7 +70,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 To log in, use the DummyJSON demo account shown on the Login page.
 
-Run the tests (cart, favorites, orders and form validation logic):
+Run the tests (store, filters, forms, translations and a full "catalogue → cart → order" scenario):
 
 ```bash
 npm test
@@ -92,16 +96,20 @@ src/
     Profile/  Auth/ (Login, Register)  About/  Contact/  NotFound/
   components/     pieces used by several pages
     layout/         Header, Footer
-    products/       ProductCard, ProductGrid, FavoriteButton
+    products/       ProductCard, ProductGrid, FavoriteButton, RecentlyViewed
     ui/             PageContainer, PageHero, PageLoader, ScrollTopButton
-  store/          Redux: actions.js, reducers/ (auth, cart, favorites, orders)
-                  and saving to the browser in index.js
-  api/            all requests to DummyJSON (client, products, auth)
+  store/          Redux: actions.js, reducers/ (auth, cart, favorites, orders,
+                  recent, settings)
+                  and saving to the browser + syncing between tabs in index.js
+  api/            all requests to DummyJSON (client, products, auth);
+                  localUsers.js: accounts registered in this browser
+  i18n/           en.js and ru.js: every text of the interface; useT()
   hooks/          useProducts: the catalogue, loaded once for all pages
                   useForm: values, errors and field props of a form
   lib/            storage.js: safe localStorage / sessionStorage helpers;
-                  cart.js: cart count, total and price formatting
-  styles/         global styles
+                  cart.js: cart count, total and price formatting;
+                  product.js: discount, stock limit, card fields
+  styles/         index.css: the colours of the light and dark themes
 ```
 
 Where to look:
@@ -115,6 +123,8 @@ Where to look:
 | cart, favorites or orders logic      | `src/store/reducers/`         |
 | the rules of a form                  | `orderForm.js`, `messageForm.js`, `accountForm.js` next to the page |
 | where data comes from                | `src/api/`                    |
+| a text or its translation            | `src/i18n/en.js`, `src/i18n/ru.js` |
+| a colour (light or dark theme)       | `src/styles/index.css`        |
 
 ---
 

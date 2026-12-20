@@ -1,23 +1,28 @@
 import { useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Alert, Button, TextField } from "@mui/material";
 import { ApiError } from "@/api/client";
 import { login } from "@/api/auth";
 import { loginUser } from "@/store/actions";
 import { useForm } from "@/hooks/useForm";
+import { useT } from "@/i18n";
+import { getNextPage, withNext } from "./nextPage";
 import styles from "./Auth.module.css";
 
 const Login = () => {
+  const t = useT();
   const user = useSelector((state) => state.auth);
   const dispatch = useDispatch();
-  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const next = getNextPage(params);
 
   const form = useForm({ username: "", password: "" });
   const [error, setError] = useState(""); // answer of the server
   const [loading, setLoading] = useState(false);
 
-  if (user) return <Navigate to="/" replace />;
+  // Also runs right after a successful login
+  if (user) return <Navigate to={next} replace />;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -30,14 +35,8 @@ const Login = () => {
         password: form.values.password,
       });
       dispatch(loginUser(loggedIn));
-      navigate("/");
     } catch (e) {
-      setError(
-        e instanceof ApiError
-          ? e.message || "Invalid username or password"
-          : "Network error. Please try again.",
-      );
-    } finally {
+      setError(e instanceof ApiError ? "auth.invalid" : "auth.network");
       setLoading(false);
     }
   };
@@ -45,21 +44,24 @@ const Login = () => {
   return (
     <div className={styles.wrapper}>
       <div className={styles.card}>
-        <h1 className={styles.title}>Login</h1>
-        <p className={styles.subtitle}>Welcome back to FastExpress</p>
+        <h1 className={styles.title}>{t("auth.loginTitle")}</h1>
+        <p className={styles.subtitle}>{t("auth.loginSubtitle")}</p>
 
         <form onSubmit={handleSubmit} className={styles.form}>
-          {error && <Alert severity="error">{error}</Alert>}
+          {next === "/checkout" && !error && (
+            <Alert severity="info">{t("auth.loginToOrder")}</Alert>
+          )}
+          {error && <Alert severity="error">{t(error)}</Alert>}
 
           <TextField
             required
-            label="Username"
+            label={t("auth.username")}
             autoComplete="username"
             {...form.field("username")}
           />
           <TextField
             required
-            label="Password"
+            label={t("auth.password")}
             type="password"
             autoComplete="current-password"
             {...form.field("password")}
@@ -71,16 +73,17 @@ const Login = () => {
             size="large"
             disabled={loading}
           >
-            {loading ? "Signing in..." : "Login"}
+            {loading ? t("auth.signingIn") : t("auth.loginButton")}
           </Button>
 
           <p className={styles.hint}>
-            Demo account: <b>emilys</b> / <b>emilyspass</b>
+            {t("auth.demo")} <b>emilys</b> / <b>emilyspass</b>
           </p>
         </form>
 
         <p className={styles.switch}>
-          Don&apos;t have an account? <Link to="/register">Register</Link>
+          {t("auth.noAccount")}{" "}
+          <Link to={withNext("/register", next)}>{t("auth.registerLink")}</Link>
         </p>
       </div>
     </div>

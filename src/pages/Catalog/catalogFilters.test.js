@@ -3,9 +3,11 @@ import {
   ALL_CATEGORIES,
   categoryLabel,
   filterProducts,
+  getBrands,
   getCategories,
   isSort,
   sortProducts,
+  toNumber,
 } from "./catalogFilters";
 
 const products = [
@@ -62,5 +64,84 @@ describe("catalogFilters", () => {
     expect(sortProducts(products, "nonsense")).toBe(products);
     expect(isSort("rating")).toBe(true);
     expect(isSort("nonsense")).toBe(false);
+  });
+
+  describe("extra filters", () => {
+    const shop = [
+      {
+        id: 1,
+        title: "Phone A",
+        category: "phones",
+        brand: "Acme",
+        price: 100,
+        rating: 4.6,
+        stock: 3,
+        discountPercentage: 5,
+      },
+      {
+        id: 2,
+        title: "Phone B",
+        category: "phones",
+        brand: "Zeta",
+        price: 300,
+        rating: 3.9,
+        stock: 0,
+        discountPercentage: 20,
+      },
+      {
+        id: 3,
+        title: "Lamp",
+        category: "home",
+        brand: "Acme",
+        price: 40,
+        rating: 4.1,
+        stock: 9,
+      },
+      {
+        id: 4,
+        title: "Apple",
+        category: "food",
+        price: 2,
+        rating: 4.9,
+        stock: 50,
+        discountPercentage: 12,
+      },
+    ];
+
+    it("filters by price from and to", () => {
+      expect(
+        ids(filterProducts(shop, { minPrice: 40, maxPrice: 100 })),
+      ).toEqual([1, 3]);
+      expect(ids(filterProducts(shop, { maxPrice: 2 }))).toEqual([4]);
+    });
+
+    it("filters by rating, stock and brand", () => {
+      expect(ids(filterProducts(shop, { minRating: 4.5 }))).toEqual([1, 4]);
+      expect(ids(filterProducts(shop, { inStock: true }))).toEqual([1, 3, 4]);
+      expect(ids(filterProducts(shop, { brand: "Acme" }))).toEqual([1, 3]);
+    });
+
+    it("searches in the brand as well as in the name", () => {
+      expect(ids(filterProducts(shop, { query: "zeta" }))).toEqual([2]);
+      expect(ids(filterProducts(shop, { query: "apple" }))).toEqual([4]);
+    });
+
+    it("lists the brands of a category by name, without empty ones", () => {
+      expect(getBrands(shop)).toEqual(["Acme", "Zeta"]);
+      expect(getBrands(shop, "home")).toEqual(["Acme"]);
+      expect(getBrands(shop, "food")).toEqual([]);
+    });
+
+    it("sorts by the size of the discount", () => {
+      expect(ids(sortProducts(shop, "discount"))).toEqual([2, 4, 1, 3]);
+    });
+
+    it("reads numbers from the address bar", () => {
+      expect(toNumber("120")).toBe(120);
+      expect(toNumber("")).toBeNull();
+      expect(toNumber(null)).toBeNull();
+      expect(toNumber("abc")).toBeNull();
+      expect(toNumber("-5")).toBeNull();
+    });
   });
 });

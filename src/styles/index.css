@@ -4,10 +4,55 @@
   box-sizing: border-box;
 }
 
-/* One typeface for the whole site. MUI components get the same one
-   through the theme in main.jsx. */
+/* One typeface and one set of colours for the whole site.
+   MUI components get the same typeface and theme in app/theme.js. */
 :root {
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  /* Light theme */
+  --bg: #ffffff; /* the page */
+  --bg-soft: #f5f7fb; /* grey pages and picture backgrounds */
+  --surface: #ffffff; /* cards */
+  --surface-2: #f0f4ff; /* tinted tiles and chips */
+  --surface-translucent: rgba(255, 255, 255, 0.9);
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --footer-bg: #0d47a1;
+  --text: #111111;
+  --text-strong: #0d1b3e; /* headings */
+  --text-muted: #5d6c82;
+  --border: #e8edf5;
+  --primary: #1976d2; /* buttons and links, same as MUI */
+  --primary-dark: #1565c0;
+  --accent: #4040e0; /* logo, menu, 404 */
+  --accent-dark: #2d2dbd;
+  --success: #2e7d32;
+  --danger: #c62828;
+  --skeleton: #ebebeb;
+  --skeleton-shine: #f5f5f5;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0f1624;
+  --bg-soft: #131c2e;
+  --surface: #172033;
+  --surface-2: #1d2940;
+  --surface-translucent: rgba(23, 32, 51, 0.9);
+  --header-bg: rgba(23, 32, 51, 0.85);
+  --footer-bg: #0a1628;
+  --text: #e6ebf5;
+  --text-strong: #f2f5fb;
+  --text-muted: #9aa8bf;
+  --border: #26334d;
+  --primary: #64b5f6;
+  --primary-dark: #90caf9;
+  --accent: #9aa0ff;
+  --accent-dark: #c0c4ff;
+  --success: #66bb6a;
+  --danger: #ef5350;
+  --skeleton: #1d2940;
+  --skeleton-shine: #26334d;
 }
 
 body,
@@ -19,8 +64,20 @@ textarea {
 }
 
 body {
-  background: #fff;
-  color: #000;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* A clear ring around the element reached with the Tab key */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Loading placeholders follow the theme */
+.react-loading-skeleton {
+  --base-color: var(--skeleton);
+  --highlight-color: var(--skeleton-shine);
 }
 
 /* Page area: tall enough to keep the footer below while a page loads,

@@ -1,37 +1,44 @@
 import { Link } from "react-router-dom";
 import { Button } from "@mui/material";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import { useT } from "@/i18n";
 import OrderItems from "./OrderItems";
+import { paymentKey } from "./orderForm";
 import styles from "./Checkout.module.css";
 
 // "Thank you" screen shown right after an order is placed
-const OrderSuccess = ({ order, showOrdersLink }) => (
-  <div className={styles.wrapper}>
-    <div className={`${styles.card} ${styles.success}`}>
-      <CheckCircleIcon className={styles.successIcon} />
-      <h1 className={styles.title}>Thank you, {order.name}!</h1>
-      <p className={styles.orderNumber}>
-        Your order <b>{order.number}</b> has been placed.
-      </p>
+const OrderSuccess = ({ order }) => {
+  const t = useT();
+  const payment = paymentKey(order.payment);
 
-      <OrderItems items={order.items} total={order.total} />
+  return (
+    <div className={styles.wrapper}>
+      <div className={`${styles.card} ${styles.success}`}>
+        <CheckCircleIcon className={styles.successIcon} />
+        <h1 className={styles.title}>
+          {t("checkout.thanks", { name: order.name })}
+        </h1>
+        <p className={styles.orderNumber}>
+          {t("checkout.placed")} <b>{order.number}</b>
+        </p>
 
-      <p className={styles.address}>
-        Delivery to: {order.city}, {order.address}
-        <br />
-        Payment: {order.payment}
-      </p>
+        <OrderItems items={order.items} total={order.total} />
 
-      <Button component={Link} to="/product" variant="contained">
-        Continue shopping
-      </Button>
-      {showOrdersLink && (
-        <Button component={Link} to="/profile" sx={{ ml: 1 }}>
-          My orders
+        <p className={styles.address}>
+          {t("checkout.deliveryTo")}: {order.city}, {order.address}
+          <br />
+          {t("checkout.paymentLine")}: {payment ? t(payment) : order.payment}
+        </p>
+
+        <Button component={Link} to="/product" variant="contained">
+          {t("checkout.continue")}
         </Button>
-      )}
+        <Button component={Link} to="/profile" sx={{ ml: 1 }}>
+          {t("checkout.myOrders")}
+        </Button>
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 export default OrderSuccess;

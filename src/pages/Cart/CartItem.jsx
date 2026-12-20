@@ -1,36 +1,70 @@
+import { Link } from "react-router-dom";
 import { Button, ButtonGroup, IconButton } from "@mui/material";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import { formatPrice } from "@/lib/cart";
+import { getMaxQty } from "@/lib/product";
+import { useT } from "@/i18n";
 import styles from "./Cart.module.css";
 
-// One line of the cart: picture, name, price, quantity buttons and a bin
-const CartItem = ({ item, onIncrease, onDecrease, onRemove }) => (
-  <div className={styles.item}>
-    <img src={item.thumbnail} alt={item.title} className={styles.image} />
+// One line of the cart: picture, name, price, quantity buttons and a bin.
+// "−" stops at one piece (the bin removes the line), "+" stops at the stock.
+const CartItem = ({ item, onIncrease, onDecrease, onRemove }) => {
+  const t = useT();
+  const atMax = item.qty >= getMaxQty(item);
 
-    <div className={styles.info}>
-      <h3>{item.title}</h3>
-      <p className={styles.price}>
-        ${item.price} <span className={styles.qty}>x{item.qty}</span>
-      </p>
+  return (
+    <div className={styles.item}>
+      <img
+        src={item.thumbnail}
+        alt=""
+        width="130"
+        height="130"
+        loading="lazy"
+        className={styles.image}
+      />
 
-      <ButtonGroup sx={{ mt: 1 }}>
-        <Button aria-label="Decrease quantity" onClick={() => onDecrease(item)}>
-          -
-        </Button>
-        <Button aria-label="Increase quantity" onClick={() => onIncrease(item)}>
-          +
-        </Button>
-      </ButtonGroup>
+      <div className={styles.info}>
+        <h3>
+          <Link to={`/product/${item.id}`}>{item.title}</Link>
+        </h3>
+        <p className={styles.price}>
+          {formatPrice(item.price)}{" "}
+          <span className={styles.qty}>× {item.qty}</span>
+        </p>
+
+        <ButtonGroup sx={{ mt: 1 }}>
+          <Button
+            aria-label={t("cart.decrease")}
+            disabled={item.qty <= 1}
+            onClick={() => onDecrease(item)}
+          >
+            -
+          </Button>
+          <Button
+            aria-label={t("cart.increase")}
+            disabled={atMax}
+            onClick={() => onIncrease(item)}
+          >
+            +
+          </Button>
+        </ButtonGroup>
+
+        {atMax && (
+          <p className={styles.stockNote}>
+            {t("cart.maxStock", { count: item.qty })}
+          </p>
+        )}
+      </div>
+
+      <IconButton
+        className={styles.remove}
+        aria-label={t("cart.removeItem", { title: item.title })}
+        onClick={() => onRemove(item)}
+      >
+        <DeleteOutlineIcon />
+      </IconButton>
     </div>
-
-    <IconButton
-      className={styles.remove}
-      aria-label={`Remove ${item.title} from cart`}
-      onClick={() => onRemove(item)}
-    >
-      <DeleteOutlineIcon />
-    </IconButton>
-  </div>
-);
+  );
+};
 
 export default CartItem;

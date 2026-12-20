@@ -1,7 +1,8 @@
+import { CARD_KEYS } from "@/lib/product";
 import { request } from "./client";
 
 // Fields a product card needs; the full product is loaded on its own page
-const CARD_FIELDS = "id,title,price,thumbnail,category,rating";
+const CARD_FIELDS = CARD_KEYS.join(",");
 
 const RELATED_COUNT = 4;
 

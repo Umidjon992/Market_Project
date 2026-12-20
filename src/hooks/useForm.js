@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useT } from "@/i18n";
 
 const noErrors = () => ({});
 
@@ -9,8 +10,10 @@ const noErrors = () => ({});
 //   <TextField label="Name" {...form.field("name")} />
 //   if (form.check()) { ...send form.values... }
 //
-// `validate(values)` returns { fieldName: "message" } for the wrong fields.
+// `validate(values)` returns { fieldName: "errors.someKey" } for the wrong
+// fields; the key is looked up in the dictionaries (src/i18n).
 export const useForm = (initialValues, validate = noErrors) => {
+  const t = useT();
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
 
@@ -21,13 +24,16 @@ export const useForm = (initialValues, validate = noErrors) => {
     setErrors((current) => ({ ...current, [name]: undefined }));
   };
 
+  // The error of a field in the current language, or undefined
+  const errorText = (name) => (errors[name] ? t(errors[name]) : undefined);
+
   // Props for <TextField>
   const field = (name) => ({
     name,
     value: values[name],
     onChange: handleChange,
     error: Boolean(errors[name]),
-    helperText: errors[name],
+    helperText: errorText(name),
     fullWidth: true,
   });
 
@@ -43,5 +49,5 @@ export const useForm = (initialValues, validate = noErrors) => {
     setErrors({});
   };
 
-  return { values, errors, field, handleChange, check, reset };
+  return { values, errors, errorText, field, handleChange, check, reset };
 };

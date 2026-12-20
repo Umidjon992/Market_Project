@@ -1,13 +1,36 @@
-import { Button, Rating } from "@mui/material";
 import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { Button, Rating } from "@mui/material";
+import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
+import { addCart } from "@/store/actions";
+import { formatPrice } from "@/lib/cart";
+import { getDiscount, getMaxQty } from "@/lib/product";
+import { useT } from "@/i18n";
 import FavoriteButton from "../FavoriteButton/FavoriteButton";
 import styles from "./ProductCard.module.css";
 
+// A product in a grid: picture, name, rating, price and "Add to cart"
 const ProductCard = ({ product }) => {
+  const t = useT();
+  const dispatch = useDispatch();
+  const inCart = useSelector(
+    (state) => state.cart.find((item) => item.id === product.id)?.qty || 0,
+  );
+
   const url = `/product/${product.id}`;
+  const discount = getDiscount(product);
+  const maxQty = getMaxQty(product);
+  const soldOut = maxQty === 0;
+
+  let buttonText = t("card.addToCart");
+  if (soldOut) buttonText = t("product.outOfStock");
+  else if (inCart > 0) buttonText = t("card.inCart", { count: inCart });
 
   return (
     <div className={styles.productCard}>
+      {discount && (
+        <span className={styles.cardDiscount}>−{discount.percent}%</span>
+      )}
       <FavoriteButton product={product} className={styles.cardFavorite} />
 
       {/* The picture and the title both open the product */}
@@ -16,7 +39,10 @@ const ProductCard = ({ product }) => {
           className={styles.productCardImg}
           src={product.thumbnail}
           alt=""
+          width="300"
+          height="180"
           loading="lazy"
+          decoding="async"
         />
       </Link>
 
@@ -38,17 +64,25 @@ const ProductCard = ({ product }) => {
         </div>
       )}
 
-      <p className={styles.cardPrice}>${product.price}</p>
+      <p className={styles.cardPrice}>
+        {formatPrice(product.price)}
+        {discount && (
+          <s className={styles.cardOldPrice}>
+            {formatPrice(discount.oldPrice)}
+          </s>
+        )}
+      </p>
 
       <Button
-        component={Link}
-        to={url}
-        variant="contained"
+        variant={inCart > 0 ? "outlined" : "contained"}
         size="small"
         fullWidth
         className={styles.cardButton}
+        startIcon={<AddShoppingCartIcon />}
+        disabled={soldOut || inCart >= maxQty}
+        onClick={() => dispatch(addCart(product))}
       >
-        Buy now
+        {buttonText}
       </Button>
     </div>
   );

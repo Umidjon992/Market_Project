@@ -3,29 +3,36 @@ import { Link } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import useProducts from "@/hooks/useProducts";
-import { ProductCard, ProductGrid } from "@/components/products";
+import { useCategoryLabel, useT } from "@/i18n";
+import {
+  ProductCard,
+  ProductGrid,
+  RecentlyViewed,
+} from "@/components/products";
 import styles from "./Home.module.css";
 
 const FEATURED_CATEGORIES = [
-  { label: "Smartphones", value: "smartphones" },
-  { label: "Laptops", value: "laptops" },
-  { label: "Beauty", value: "beauty" },
-  { label: "Fragrances", value: "fragrances" },
-  { label: "Groceries", value: "groceries" },
-  { label: "Furniture", value: "furniture" },
-  { label: "Watches", value: "mens-watches" },
-  { label: "Sunglasses", value: "sunglasses" },
+  "smartphones",
+  "laptops",
+  "beauty",
+  "fragrances",
+  "groceries",
+  "furniture",
+  "mens-watches",
+  "sunglasses",
 ];
 
 const TOP_RATED_COUNT = 8;
 
 const Home = () => {
+  const t = useT();
+  const categoryName = useCategoryLabel();
   const { data, loading, error } = useProducts();
 
   // A category tile uses the picture of its first product
-  const categories = FEATURED_CATEGORIES.map((cat) => ({
-    ...cat,
-    product: data.find((x) => x.category === cat.value),
+  const categories = FEATURED_CATEGORIES.map((value) => ({
+    value,
+    product: data.find((x) => x.category === value),
   })).filter((cat) => cat.product);
 
   const topRated = [...data]
@@ -36,8 +43,8 @@ const Home = () => {
     <div>
       <section className={styles.hero}>
         <div className={styles.heroBox}>
-          <h1>Welcome to FastExpress</h1>
-          <p>Everything you need, delivered fast</p>
+          <h1>{t("home.title")}</h1>
+          <p>{t("home.subtitle")}</p>
 
           <Button
             component={Link}
@@ -45,20 +52,18 @@ const Home = () => {
             variant="contained"
             sx={{ mt: "5px" }}
           >
-            Get Started
+            {t("home.start")}
           </Button>
         </div>
       </section>
 
       <div className={styles.content}>
         {error ? (
-          <p className={styles.error}>
-            Could not load products. Check your connection and reload the page.
-          </p>
+          <p className={styles.error}>{t("home.error")}</p>
         ) : (
           <>
             <section className={styles.block}>
-              <h2>Shop by category</h2>
+              <h2>{t("home.byCategory")}</h2>
               <div className={styles.categoryGrid}>
                 {loading
                   ? Array(FEATURED_CATEGORIES.length)
@@ -73,9 +78,12 @@ const Home = () => {
                         <img
                           src={cat.product.thumbnail}
                           alt=""
+                          width="150"
+                          height="96"
                           loading="lazy"
+                          decoding="async"
                         />
-                        <span>{cat.label}</span>
+                        <span>{categoryName(cat.value)}</span>
                       </Link>
                     ))}
               </div>
@@ -83,9 +91,9 @@ const Home = () => {
 
             <section className={styles.block}>
               <div className={styles.blockHead}>
-                <h2>Top rated</h2>
+                <h2>{t("home.topRated")}</h2>
                 <Button component={Link} to="/product?sort=rating">
-                  See all
+                  {t("home.seeAll")}
                 </Button>
               </div>
               <ProductGrid>
@@ -99,6 +107,8 @@ const Home = () => {
               </ProductGrid>
             </section>
 
+            <RecentlyViewed />
+
             <div className={styles.cta}>
               <Button
                 component={Link}
@@ -106,7 +116,7 @@ const Home = () => {
                 variant="contained"
                 size="large"
               >
-                Browse all products
+                {t("home.browseAll")}
               </Button>
             </div>
           </>

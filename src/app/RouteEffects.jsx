@@ -1,18 +1,20 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { matchPath, useLocation, useNavigationType } from "react-router-dom";
 import { KEYS, session } from "@/lib/storage";
+import { setDescription } from "@/lib/meta";
+import { useT } from "@/i18n";
 import { routes } from "./routes";
 
 const SITE_NAME = "FastExpress";
 
 // "Cart — FastExpress"; undefined when the page sets its own title
-const getTitle = (pathname) => {
+const getTitle = (pathname, t) => {
   const route = routes.find(
     ({ path }) => path !== "*" && matchPath({ path, end: true }, pathname),
   );
-  if (!route) return `Page not found — ${SITE_NAME}`;
+  if (!route) return `${t("title.notFound")} — ${SITE_NAME}`;
   if (route.path === "/") return SITE_NAME;
-  return route.title && `${route.title} — ${SITE_NAME}`;
+  return route.title && `${t(route.title)} — ${SITE_NAME}`;
 };
 
 // The first page of a visit always gets the history key "default". When the
@@ -44,10 +46,14 @@ const RouteEffects = () => {
     window.history.scrollRestoration = "manual";
   }, []);
 
+  const t = useT();
+
+  // A product page replaces both with the name and text of its product
   useEffect(() => {
-    const title = getTitle(pathname);
+    const title = getTitle(pathname, t);
     if (title) document.title = title;
-  }, [pathname]);
+    setDescription(t("meta.description"));
+  }, [pathname, t]);
 
   useLayoutEffect(() => {
     const pathChanged = previousPath.current !== pathname;

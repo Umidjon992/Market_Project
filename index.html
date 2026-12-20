@@ -5,11 +5,33 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="FastExpress — an online store with beauty, electronics, groceries and home goods." />
+
+    <!-- Preview shown when a link to the site is shared -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FastExpress" />
+    <meta property="og:title" content="FastExpress — online store" />
+    <meta property="og:description" content="Beauty, electronics, groceries and home goods in one catalogue, delivered fast." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1200&h=630&q=70" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0d47a1" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://dummyjson.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.dummyjson.com" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <title>FastExpress</title>
-    
+
+    <!-- Apply the saved theme and language before the first paint,
+         so a dark page never flashes white -->
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem("settings")) || {};
+        if (saved.theme === "dark") document.documentElement.dataset.theme = "dark";
+        if (saved.lang) document.documentElement.lang = saved.lang;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

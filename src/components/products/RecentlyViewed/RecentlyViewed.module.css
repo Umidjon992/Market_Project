@@ -1,0 +1,8 @@
+.section {
+  margin-top: 40px;
+}
+
+.title {
+  font-size: 1.5rem;
+  color: var(--text-strong);
+}

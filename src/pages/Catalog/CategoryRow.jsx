@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { Chip, IconButton } from "@mui/material";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import { useT } from "@/i18n";
 import styles from "./CategoryRow.module.css";
 
 // Category pills in one row. The row scrolls sideways without a scrollbar;
 // arrows appear on the side that still has hidden categories.
 const CategoryRow = ({ categories, active, onSelect }) => {
+  const t = useT();
   const rowRef = useRef(null);
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(false);
@@ -52,7 +54,7 @@ const CategoryRow = ({ categories, active, onSelect }) => {
         <IconButton
           size="small"
           className={`${styles.categoryArrow} ${styles.categoryArrowLeft}`}
-          aria-label="Previous categories"
+          aria-label={t("catalog.prevCategories")}
           onClick={() => scrollBy(-1)}
         >
           <ChevronLeftIcon />
@@ -85,7 +87,7 @@ const CategoryRow = ({ categories, active, onSelect }) => {
         <IconButton
           size="small"
           className={`${styles.categoryArrow} ${styles.categoryArrowRight}`}
-          aria-label="Next categories"
+          aria-label={t("catalog.nextCategories")}
           onClick={() => scrollBy(1)}
         >
           <ChevronRightIcon />

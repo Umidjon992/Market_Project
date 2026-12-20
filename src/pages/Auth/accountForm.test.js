@@ -37,7 +37,7 @@ describe("accountForm", () => {
 
   it("wants both passwords to be the same", () => {
     expect(validate({ ...filled, confirm: "other-value" }).confirm).toBe(
-      "Passwords do not match",
+      "errors.confirm",
     );
   });
 });

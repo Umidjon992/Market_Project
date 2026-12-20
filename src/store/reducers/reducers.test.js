@@ -3,6 +3,8 @@ import { cartReducer } from "./cart";
 import { favoritesReducer } from "./favorites";
 import { ordersReducer } from "./orders";
 import { authReducer } from "./auth";
+import { recentReducer } from "./recent";
+import { settingsReducer } from "./settings";
 import {
   addCart,
   addOrder,
@@ -11,7 +13,10 @@ import {
   loginUser,
   logoutUser,
   removeCart,
+  setLanguage,
+  setTheme,
   toggleFavorite,
+  viewProduct,
 } from "../actions";
 
 const phone = { id: 1, title: "Phone", price: 100, thumbnail: "p.png" };
@@ -100,5 +105,58 @@ describe("authReducer", () => {
     const loggedIn = authReducer(null, loginUser(user));
     expect(loggedIn).toEqual(user);
     expect(authReducer(loggedIn, logoutUser())).toBeNull();
+  });
+});
+
+describe("cartReducer and the stock", () => {
+  const rare = { id: 9, title: "Rare", price: 5, thumbnail: "r.png", stock: 2 };
+
+  it("never puts more pieces in the cart than there are in stock", () => {
+    expect(cartReducer([], addCart(rare, 5))[0].qty).toBe(2);
+
+    const full = [{ ...rare, qty: 2 }];
+    expect(cartReducer(full, addCart(rare))).toBe(full);
+  });
+
+  it("does not add a product that is out of stock", () => {
+    expect(cartReducer([], addCart({ ...rare, stock: 0 }))).toEqual([]);
+  });
+});
+
+describe("recentReducer", () => {
+  const view = (state, id) =>
+    recentReducer(
+      state,
+      viewProduct({ id, title: `P${id}`, description: "x" }),
+    );
+
+  it("puts the latest product first, once, with card fields only", () => {
+    const state = view(view(view([], 1), 2), 1);
+    expect(state).toEqual([
+      { id: 1, title: "P1" },
+      { id: 2, title: "P2" },
+    ]);
+  });
+
+  it("keeps the eight latest products", () => {
+    let state = [];
+    for (let id = 1; id <= 10; id += 1) state = view(state, id);
+    expect(state.map((product) => product.id)).toEqual([
+      10, 9, 8, 7, 6, 5, 4, 3,
+    ]);
+  });
+});
+
+describe("settingsReducer", () => {
+  const start = { lang: "en", theme: "light" };
+
+  it("changes the language and the theme", () => {
+    expect(settingsReducer(start, setLanguage("ru")).lang).toBe("ru");
+    expect(settingsReducer(start, setTheme("dark")).theme).toBe("dark");
+  });
+
+  it("ignores values it does not know", () => {
+    expect(settingsReducer(start, setLanguage("xx"))).toBe(start);
+    expect(settingsReducer(start, setTheme("pink"))).toBe(start);
   });
 });

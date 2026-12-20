@@ -42,13 +42,13 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 1;
-  background: #fff;
-  border: 1px solid #dfe3ea;
+  background: var(--surface);
+  border: 1px solid var(--border);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
 
 .categoryRow .categoryArrow:hover {
-  background: #f0f4ff;
+  background: var(--surface-2);
 }
 
 .categoryArrowLeft {

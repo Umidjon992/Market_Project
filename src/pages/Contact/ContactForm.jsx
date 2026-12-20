@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Alert, Button, Snackbar, TextField } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import { useForm } from "@/hooks/useForm";
+import { useT } from "@/i18n";
 import { EMPTY_MESSAGE, MESSAGE_MAX, validate } from "./messageForm";
 import styles from "./Contact.module.css";
 
@@ -9,6 +10,7 @@ const TOAST_MS = 6000;
 
 // "Send us a message". Demo store: the message is checked but sent nowhere.
 const ContactForm = () => {
+  const t = useT();
   const form = useForm(EMPTY_MESSAGE, validate);
   const [sent, setSent] = useState(false);
 
@@ -22,31 +24,31 @@ const ContactForm = () => {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
-      <h2 className={styles.heading}>Send us a message</h2>
+      <h2 className={styles.heading}>{t("contact.formTitle")}</h2>
 
       <div className={styles.formGrid}>
         <TextField
-          label="Full name"
+          label={t("contact.name")}
           autoComplete="name"
           {...form.field("name")}
         />
         <TextField
-          label="Email address"
+          label={t("auth.email")}
           type="email"
           autoComplete="email"
           {...form.field("email")}
         />
         <div className={styles.fullWidth}>
-          <TextField label="Subject" {...form.field("subject")} />
+          <TextField label={t("contact.subject")} {...form.field("subject")} />
         </div>
         <div className={styles.fullWidth}>
           <TextField
-            label="Message"
+            label={t("contact.message")}
             multiline
             rows={6}
             {...form.field("message")}
             helperText={
-              form.errors.message ||
+              form.errorText("message") ||
               `${form.values.message.length} / ${MESSAGE_MAX}`
             }
             slotProps={{ htmlInput: { maxLength: MESSAGE_MAX } }}
@@ -59,7 +61,7 @@ const ContactForm = () => {
             size="large"
             endIcon={<SendIcon />}
           >
-            Send message
+            {t("contact.send")}
           </Button>
         </div>
       </div>
@@ -71,7 +73,7 @@ const ContactForm = () => {
         anchorOrigin={{ vertical: "top", horizontal: "center" }}
       >
         <Alert onClose={() => setSent(false)} severity="success">
-          Thank you for your message! We&apos;ll get back to you soon.
+          {t("contact.sent")}
         </Alert>
       </Snackbar>
     </form>

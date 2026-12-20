@@ -2,7 +2,7 @@
   text-align: center;
   width: 100%;
   margin-top: 20px;
-  color: #888;
+  color: var(--text-muted);
 }
 
 /* Product detail page */
@@ -25,7 +25,7 @@
 .price {
   font-size: 22px;
   margin: 10px 0;
-  color: #2196f3;
+  color: var(--primary);
 }
 
 .category {
@@ -40,7 +40,7 @@
   position: relative;
   overflow: hidden;
   z-index: 1;
-  color: blue;
+  color: var(--primary);
   padding: 0 15px;
   display: inline-flex;
   align-items: center;
@@ -56,7 +56,7 @@
   width: 0;
   top: 0;
   left: 0;
-  background-color: #2196f3;
+  background-color: var(--primary);
   transition: all 0.3s ease-in-out;
   z-index: -1;
   transform: skew(-45deg);
@@ -103,7 +103,7 @@
   text-transform: uppercase;
   letter-spacing: 1px;
   font-size: 12px;
-  color: #888;
+  color: var(--text-muted);
   margin-bottom: 4px;
 }
 
@@ -113,22 +113,22 @@
   gap: 8px;
   margin-top: 8px;
   font-size: 14px;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .inStock {
-  color: #2e7d32;
+  color: var(--success);
   font-weight: 600;
 }
 
 .outOfStock {
-  color: #c62828;
+  color: var(--danger);
   font-weight: 600;
 }
 
 .facts {
   margin: 14px 0 0 18px;
-  color: #555;
+  color: var(--text-muted);
   font-size: 14px;
   line-height: 1.7;
 }
@@ -144,9 +144,9 @@
   width: 64px;
   height: 64px;
   padding: 4px;
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
   cursor: pointer;
 }
 
@@ -157,7 +157,7 @@
 }
 
 .thumbActive {
-  border-color: #1976d2;
+  border-color: var(--primary);
 }
 
 .reviews {
@@ -172,7 +172,7 @@
 
 .review {
   padding: 14px 0;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border);
 }
 
 .reviewHead {
@@ -215,7 +215,7 @@
   margin-top: 40px;
 }
 
-.related h3 {
+.related > h3 {
   font-size: 20px;
 }
 
@@ -225,11 +225,39 @@
   gap: 12px;
   margin-top: 18px;
   font-size: 14px;
-  color: #555;
+  color: var(--text-muted);
 }
 
 @media (max-width: 768px) {
   .qtyRow {
     justify-content: center;
   }
+}
+
+/* Price with the old price and the discount next to it */
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.oldPrice {
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+.discount {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cartNote {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
 }

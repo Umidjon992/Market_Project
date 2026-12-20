@@ -1,10 +1,8 @@
 // Pure helpers for the checkout form and the order built from it:
-// no React here
+// no React here. An error is a key of the dictionaries (src/i18n).
 
-export const PAYMENTS = [
-  { value: "cash", label: "Cash on delivery" },
-  { value: "card", label: "Card on delivery" },
-];
+// Ways to pay; their names are in the dictionaries: "payment.<value>"
+export const PAYMENTS = ["cash", "card"];
 
 const PHONE_PATTERN = /^\+?[\d\s()-]{7,}$/;
 
@@ -15,18 +13,16 @@ export const getInitialForm = (user) => ({
   city: "",
   address: "",
   comment: "",
-  payment: PAYMENTS[0].value,
+  payment: PAYMENTS[0],
 });
 
-// Returns { field: "message" } for every field that is filled in wrong
+// Returns { field: "errors.key" } for every field that is filled in wrong
 export const validate = (form) => {
   const errors = {};
-  if (form.name.trim().length < 2) errors.name = "Enter your name";
-  if (!PHONE_PATTERN.test(form.phone.trim())) {
-    errors.phone = "Enter a valid phone number";
-  }
-  if (form.city.trim().length < 2) errors.city = "Enter your city";
-  if (form.address.trim().length < 5) errors.address = "Enter your address";
+  if (form.name.trim().length < 2) errors.name = "errors.name";
+  if (!PHONE_PATTERN.test(form.phone.trim())) errors.phone = "errors.phone";
+  if (form.city.trim().length < 2) errors.city = "errors.city";
+  if (form.address.trim().length < 5) errors.address = "errors.address";
   return errors;
 };
 
@@ -46,5 +42,10 @@ export const buildOrder = ({ form, items, total, user, now = new Date() }) => ({
   name: form.name.trim(),
   city: form.city.trim(),
   address: form.address.trim(),
-  payment: PAYMENTS.find((payment) => payment.value === form.payment).label,
+  payment: form.payment,
 });
+
+// Orders saved by an older version of the site hold the English name of
+// the payment instead of its value; those are shown as they are
+export const paymentKey = (payment) =>
+  PAYMENTS.includes(payment) ? `payment.${payment}` : null;

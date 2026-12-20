@@ -1,5 +1,6 @@
 import useScrollTrigger from "@mui/material/useScrollTrigger";
 import Slide from "@mui/material/Slide";
+import { useT } from "@/i18n";
 import styles from "./ScrollTopButton.module.css";
 
 function HideOnScroll(props) {
@@ -16,6 +17,7 @@ function HideOnScroll(props) {
 
 // Round button in the corner that appears after scrolling down
 const ScrollTopButton = () => {
+  const t = useT();
   const scrollTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -25,7 +27,7 @@ const ScrollTopButton = () => {
       <button
         className={styles.button}
         onClick={scrollTop}
-        aria-label="Back to top"
+        aria-label={t("common.backToTop")}
       >
         <svg
           aria-hidden="true"

@@ -5,14 +5,17 @@ import { Button } from "@mui/material";
 import { addOrder, clearCart } from "@/store/actions";
 import { useForm } from "@/hooks/useForm";
 import { formatPrice, getCartTotal } from "@/lib/cart";
+import { useT } from "@/i18n";
 import { buildOrder, getInitialForm, validate } from "./orderForm";
 import CheckoutForm from "./CheckoutForm";
 import OrderItems from "./OrderItems";
 import OrderSuccess from "./OrderSuccess";
 import styles from "./Checkout.module.css";
 
-// Checkout: the delivery form next to the order, then a "thank you" screen
+// Checkout: the delivery form next to the order, then a "thank you" screen.
+// Only for logged-in users, so every order can be found in the profile.
 const Checkout = () => {
+  const t = useT();
   const cart = useSelector((state) => state.cart);
   const user = useSelector((state) => state.auth);
   const dispatch = useDispatch();
@@ -38,37 +41,39 @@ const Checkout = () => {
     window.scrollTo({ top: 0 });
   };
 
-  if (order) {
-    return <OrderSuccess order={order} showOrdersLink={Boolean(user)} />;
+  // With something to order, logging in leads back here
+  if (!user) {
+    const login = cart.length > 0 ? "/login?next=/checkout" : "/login";
+    return <Navigate to={login} replace />;
   }
+
+  if (order) return <OrderSuccess order={order} />;
 
   // Nothing to order: the cart page explains what to do
   if (cart.length === 0) return <Navigate to="/cart" replace />;
 
   return (
     <div className={styles.wrapper}>
-      <h1 className={styles.title}>Checkout</h1>
+      <h1 className={styles.title}>{t("checkout.title")}</h1>
 
       <div className={styles.grid}>
         <div className={styles.card}>
-          <h2>Delivery details</h2>
+          <h2>{t("checkout.details")}</h2>
           <CheckoutForm
             form={form}
-            submitLabel={`Place order · ${formatPrice(total)}`}
+            submitLabel={t("checkout.place", { total: formatPrice(total) })}
             onSubmit={handleSubmit}
           />
         </div>
 
         <div className={styles.card}>
-          <h2>Your order</h2>
+          <h2>{t("checkout.yourOrder")}</h2>
           <OrderItems items={cart} total={total} />
 
-          <p className={styles.note}>
-            Demo store: no real order is sent and nothing is charged.
-          </p>
+          <p className={styles.note}>{t("checkout.demoNote")}</p>
 
           <Button component={Link} to="/cart" sx={{ mt: 1 }}>
-            Back to cart
+            {t("checkout.backToCart")}
           </Button>
         </div>
       </div>

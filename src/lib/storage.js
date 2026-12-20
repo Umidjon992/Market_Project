@@ -35,7 +35,8 @@ const wrap = (getStorage) => {
   return { get, set, remove, getList };
 };
 
-// Kept after the browser is closed: cart, orders, favorites, the user
+// Kept after the browser is closed: cart, orders, favorites, the user,
+// recently viewed products, settings and the accounts registered here
 export const local = wrap(() => window.localStorage);
 
 // Kept for this tab only: scroll positions, "Show more" progress
@@ -47,6 +48,9 @@ export const KEYS = {
   cart: "cart_items",
   orders: "orders",
   favorites: "favorites",
+  recent: "recently_viewed",
+  settings: "settings",
+  users: "registered_users",
   scroll: (historyKey) => `scroll:${historyKey}`,
   catalogVisible: (historyKey) => `catalogue-visible:${historyKey}`,
 };

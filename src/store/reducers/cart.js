@@ -1,4 +1,5 @@
 import { KEYS, local } from "@/lib/storage";
+import { getMaxQty } from "@/lib/product";
 import { ACTIONS } from "../actions";
 
 // The cart: a list of products, each with its quantity `qty`
@@ -10,13 +11,19 @@ export const cartReducer = (state = initialState, action) => {
   switch (action.type) {
     case ACTIONS.cartAdd: {
       const amount = action.qty > 0 ? action.qty : 1;
-      const inCart = state.some((item) => item.id === product.id);
-      if (inCart) {
+      const existing = state.find((item) => item.id === product.id);
+      // Never more than there is in stock
+      const max = getMaxQty({ ...existing, ...product });
+
+      if (existing) {
+        const qty = Math.min(existing.qty + amount, max);
+        if (qty === existing.qty) return state;
         return state.map((item) =>
-          item.id === product.id ? { ...item, qty: item.qty + amount } : item,
+          item.id === product.id ? { ...item, qty } : item,
         );
       }
-      return [...state, { ...product, qty: amount }];
+      if (max === 0) return state;
+      return [...state, { ...product, qty: Math.min(amount, max) }];
     }
 
     case ACTIONS.cartDecrease: {
