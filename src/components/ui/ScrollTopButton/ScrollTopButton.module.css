@@ -1,4 +1,4 @@
-.toTopBtn {
+.button {
   position: fixed;
   bottom: 30px;
   right: 30px;
@@ -17,7 +17,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.toTopBtn:hover {
+.button:hover {
   background: #3535e1;
   transform: translateY(-4px);
 }

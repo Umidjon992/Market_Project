@@ -1,11 +1,8 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-.error-wrapper {
-  height: 78.7vh;
+/* Grey down to the footer: fills the whole screen and covers the bottom
+   padding of .page */
+.wrapper {
+  min-height: 100vh;
+  margin-bottom: -40px;
   width: 100%;
   background: #f5f6fa;
   display: flex;
@@ -15,7 +12,7 @@
   text-align: center;
 }
 
-.error-title {
+.title {
   font-size: 140px;
   font-weight: 800;
   color: #4c4cff;
@@ -23,14 +20,14 @@
   animation: fadeDown 0.6s ease;
 }
 
-.error-text {
+.text {
   font-size: 24px;
   color: #555;
   margin-top: -10px;
   animation: fadeUp 0.8s ease;
 }
 
-.error-btn {
+.button {
   margin-top: 20px;
   padding: 12px 28px;
   background: #4c4cff;
@@ -41,7 +38,7 @@
   transition: 0.3s ease;
 }
 
-.error-btn:hover {
+.button:hover {
   background: #2d2de6;
   transform: translateY(-3px);
 }
@@ -69,11 +66,11 @@
 }
 
 @media (max-width: 600px) {
-  .error-title {
+  .title {
     font-size: 96px;
   }
 
-  .error-text {
+  .text {
     font-size: 20px;
     margin-top: 0;
   }

@@ -1,0 +1,157 @@
+/* Two columns: a scrolling list of items and a summary that stays put */
+.wrapper {
+  display: flex;
+  gap: 25px;
+  width: 90%;
+  height: 78.7vh;
+  margin: 0 auto;
+  padding-top: 90px;
+}
+
+.items {
+  width: 60%;
+  max-height: 100%;
+  padding-right: 10px;
+  overflow-y: auto;
+}
+
+.items::-webkit-scrollbar {
+  width: 8px;
+}
+
+.items::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background-color: #c1c1c1;
+}
+
+.items::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.summary {
+  position: sticky;
+  top: 90px;
+  width: 40%;
+  height: fit-content;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.1);
+}
+
+/* One product in the cart */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 15px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.image {
+  width: 130px;
+  height: 130px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.info h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.price {
+  font-size: 17px;
+  font-weight: bold;
+  color: #008000;
+}
+
+.qty {
+  font-size: 15px;
+  color: #555;
+}
+
+.item .remove {
+  align-self: flex-start;
+  color: #c62828;
+}
+
+/* Empty cart */
+.empty {
+  height: 78.7vh;
+  padding-top: 80px;
+  text-align: center;
+}
+
+.emptyTitle {
+  margin-bottom: 10px;
+  font-size: 70px;
+  font-weight: 800;
+  color: rgb(42, 42, 180);
+}
+
+.emptyText {
+  font-size: 20px;
+  color: #555;
+}
+
+/* Phones: the items and the summary go one under another */
+@media (max-width: 768px) {
+  .wrapper {
+    flex-direction: column;
+    gap: 15px;
+    height: auto;
+    min-height: 78.7vh;
+    padding-bottom: 30px;
+  }
+
+  .items,
+  .summary {
+    width: 100%;
+  }
+
+  .items {
+    max-height: none;
+    padding-right: 0;
+    overflow-y: visible;
+  }
+
+  .summary {
+    position: static;
+  }
+
+  .item {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .image {
+    flex-shrink: 0;
+    width: 90px;
+    height: 90px;
+  }
+
+  .info h3 {
+    font-size: 16px;
+  }
+
+  .empty {
+    padding: 100px 20px 0;
+  }
+
+  .emptyTitle {
+    font-size: 40px;
+  }
+
+  .emptyText {
+    font-size: 17px;
+  }
+}

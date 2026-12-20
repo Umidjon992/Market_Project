@@ -27,7 +27,7 @@ body {
    and a short fade-in on every page change */
 .page {
   min-height: 100vh;
-  /* Space above the footer; About and Contact pull their grey background
+  /* Space above the footer; About, Contact and 404 pull their grey background
      over it with a negative margin */
   padding-bottom: 40px;
   animation: page-in 0.25s ease-out;

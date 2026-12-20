@@ -1,7 +1,7 @@
 import React from "react";
 import useScrollTrigger from "@mui/material/useScrollTrigger";
 import Slide from "@mui/material/Slide";
-import "./ScrollTopButton.css";
+import styles from "./ScrollTopButton.module.css";
 
 function HideOnScroll(props) {
   const trigger = useScrollTrigger({
@@ -23,7 +23,11 @@ const ScrollTopButton = () => {
 
   return (
     <HideOnScroll>
-      <button className="toTopBtn" onClick={scrollTop} aria-label="Back to top">
+      <button
+        className={styles.button}
+        onClick={scrollTop}
+        aria-label="Back to top"
+      >
         <svg
           aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"

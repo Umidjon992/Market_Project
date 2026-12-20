@@ -1,4 +1,4 @@
-.home-section {
+.hero {
   /* Dark overlay keeps the text readable; the solid colour shows if the image fails */
   background-color: #0a1628;
   background-image:
@@ -19,7 +19,7 @@
   text-shadow: 0px 1px 4px rgba(0, 0, 0, 0.6), 0px 0px 10px rgba(0, 0, 0, 0.5);
 }
 
-.info {
+.heroBox {
   backdrop-filter: blur(8px);
   padding: 30px;
   border-radius: 10px;
@@ -31,14 +31,14 @@
   justify-content: center;
 }
 
-.info h1 {
+.heroBox h1 {
   font-size: 3rem;
   font-weight: 700;
   margin-bottom: 15px;
   max-width: 800px;
 }
 
-.info p {
+.heroBox p {
   font-size: 1.4rem;
   margin-block: 5px;
   opacity: 0.9;
@@ -46,54 +46,54 @@
 }
 
 @media (max-width: 600px) {
-  .home-section {
+  .hero {
     /* fixed backgrounds are janky on phones */
     background-attachment: scroll;
   }
 
-  .info {
+  .heroBox {
     padding: 20px;
   }
 
-  .info h1 {
+  .heroBox h1 {
     font-size: 2.2rem;
   }
 
-  .info p {
+  .heroBox p {
     font-size: 1.15rem;
   }
 }
 
 /* Sections below the hero */
-.home-content {
+.content {
   width: 90%;
   margin: 0 auto;
   padding: 40px 0 20px;
 }
 
-.home-block {
+.block {
   margin-bottom: 48px;
 }
 
-.home-block h2 {
+.block h2 {
   font-size: 1.7rem;
   color: #0d1b3e;
 }
 
-.home-block-head {
+.blockHead {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.category-grid {
+.categoryGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 16px;
   margin-top: 20px;
 }
 
-.category-tile {
+.categoryTile {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -107,38 +107,38 @@
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.category-tile:hover {
+.categoryTile:hover {
   transform: translateY(-4px);
   box-shadow: 0 6px 18px rgba(25, 118, 210, 0.18);
 }
 
-.category-tile img {
+.categoryTile img {
   width: 100%;
   height: 96px;
   object-fit: contain;
 }
 
-.home-cta {
+.cta {
   text-align: center;
   margin-bottom: 20px;
 }
 
-.home-error {
+.error {
   text-align: center;
   color: #888;
   padding: 40px 0;
 }
 
 @media (max-width: 600px) {
-  .home-content {
+  .content {
     padding-top: 28px;
   }
 
-  .home-block h2 {
+  .block h2 {
     font-size: 1.4rem;
   }
 
-  .category-grid {
+  .categoryGrid {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
   }

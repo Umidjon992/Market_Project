@@ -1,10 +1,10 @@
-import "./Home.css";
 import { Button } from "@mui/material";
 import { Link } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import useProducts from "@/hooks/useProducts";
 import { ProductCard, ProductGrid } from "@/components/products";
+import styles from "./Home.module.css";
 
 const FEATURED_CATEGORIES = [
   { label: "Smartphones", value: "smartphones" },
@@ -34,8 +34,8 @@ const Home = () => {
 
   return (
     <div>
-      <section className="home-section">
-        <div className="info">
+      <section className={styles.hero}>
+        <div className={styles.heroBox}>
           <h1>Welcome to FastExpress</h1>
           <p>Everything you need, delivered fast</p>
 
@@ -50,16 +50,16 @@ const Home = () => {
         </div>
       </section>
 
-      <div className="home-content">
+      <div className={styles.content}>
         {error ? (
-          <p className="home-error">
+          <p className={styles.error}>
             Could not load products. Check your connection and reload the page.
           </p>
         ) : (
           <>
-            <section className="home-block">
+            <section className={styles.block}>
               <h2>Shop by category</h2>
-              <div className="category-grid">
+              <div className={styles.categoryGrid}>
                 {loading
                   ? Array(FEATURED_CATEGORIES.length)
                       .fill()
@@ -68,7 +68,7 @@ const Home = () => {
                       <Link
                         key={cat.value}
                         to={`/product?category=${cat.value}`}
-                        className="category-tile"
+                        className={styles.categoryTile}
                       >
                         <img
                           src={cat.product.thumbnail}
@@ -81,8 +81,8 @@ const Home = () => {
               </div>
             </section>
 
-            <section className="home-block">
-              <div className="home-block-head">
+            <section className={styles.block}>
+              <div className={styles.blockHead}>
                 <h2>Top rated</h2>
                 <Button component={Link} to="/product?sort=rating">
                   See all
@@ -99,7 +99,7 @@ const Home = () => {
               </ProductGrid>
             </section>
 
-            <div className="home-cta">
+            <div className={styles.cta}>
               <Button
                 component={Link}
                 to="/product"

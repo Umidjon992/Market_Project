@@ -1,148 +1,87 @@
-import React, { useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { deleteCart, addCart, clearCart, removeCart } from "@/store/actions";
-import "./Cart.css";
-import {
-  Button,
-  ButtonGroup,
-  IconButton,
-  Snackbar,
-  Alert,
-} from "@mui/material";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { Alert, Button, Snackbar } from "@mui/material";
+import { addCart, clearCart, deleteCart, removeCart } from "@/store/actions";
+import CartItem from "./CartItem";
+import CartSummary from "./CartSummary";
+import styles from "./Cart.module.css";
 
+const TOAST_MS = 3000;
+
+// The cart: the list of chosen products on the left, the totals on the right
 const Cart = () => {
   const cart = useSelector((state) => state.cart);
   const dispatch = useDispatch();
+  const [toast, setToast] = useState(null); // { message, severity }
 
-  const [toast, setToast] = useState({
-    open: false,
-    message: "",
-    severity: "success",
-  });
-
-  const totalPrice = cart
-    .reduce((sum, item) => sum + item.price * item.qty, 0)
-    .toFixed(2);
-
-  const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-
-  const showToast = (message, severity = "success") => {
-    setToast({ open: true, message, severity });
+  const handleIncrease = (item) => {
+    dispatch(addCart(item));
+    setToast({ message: `Added: "${item.title}"`, severity: "info" });
   };
 
-  const handleAdd = (item) => {
-    dispatch(addCart(item));
-    showToast(`Added: "${item.title}"`, "info");
+  const handleDecrease = (item) => {
+    dispatch(deleteCart(item));
+    setToast({ message: `Removed: "${item.title}"`, severity: "error" });
   };
 
   const handleRemove = (item) => {
     dispatch(removeCart(item));
-    showToast(`Removed: "${item.title}"`, "error");
+    setToast({ message: `Removed: "${item.title}"`, severity: "error" });
   };
 
-  const handleDelete = (item) => {
-    dispatch(deleteCart(item));
-    showToast(`Removed: "${item.title}"`, "error");
-  };
-
-  const handleClearAll = () => {
+  const handleClear = () => {
     dispatch(clearCart());
-    showToast("Cart cleared!", "error");
+    setToast({ message: "Cart cleared!", severity: "error" });
   };
 
   return (
     <>
       {cart.length === 0 ? (
-        <div className="cart-empty">
-          {" "}
-          <h1 className="empty-title">Your Cart is Empty</h1>{" "}
-          <p className="empty-text">
+        <div className={styles.empty}>
+          <h1 className={styles.emptyTitle}>Your Cart is Empty</h1>
+          <p className={styles.emptyText}>
             Looks like you haven’t added anything yet.
-          </p>{" "}
-          <Link to="/product">
-            <Button variant="contained" sx={{ mt: 2 }}>
-              Go Shopping{" "}
-            </Button>{" "}
-          </Link>{" "}
+          </p>
+          <Button
+            component={Link}
+            to="/product"
+            variant="contained"
+            sx={{ mt: 2 }}
+          >
+            Go Shopping
+          </Button>
         </div>
       ) : (
-        <div className="cart-wrapper">
-          {" "}
-          <div className="cart-left">
+        <div className={styles.wrapper}>
+          <div className={styles.items}>
             {cart.map((item) => (
-              <div className="cart-item" key={item.id}>
-                {" "}
-                <img
-                  src={item.thumbnail}
-                  alt={item.title}
-                  className="cart-img"
-                />{" "}
-                <div className="cart-info">
-                  {" "}
-                  <h3>{item.title}</h3>{" "}
-                  <p className="cart-price">
-                    ${item.price} <span className="qty">x{item.qty}</span>{" "}
-                  </p>
-                  <ButtonGroup sx={{ mt: 1 }}>
-                    <Button
-                      aria-label="Decrease quantity"
-                      onClick={() => handleDelete(item)}
-                    >
-                      -
-                    </Button>
-                    <Button
-                      aria-label="Increase quantity"
-                      onClick={() => handleAdd(item)}
-                    >
-                      +
-                    </Button>
-                  </ButtonGroup>
-                </div>
-                <IconButton
-                  className="cart-remove"
-                  aria-label={`Remove ${item.title} from cart`}
-                  onClick={() => handleRemove(item)}
-                >
-                  <DeleteOutlineIcon />
-                </IconButton>
-              </div>
-            ))}{" "}
+              <CartItem
+                key={item.id}
+                item={item}
+                onIncrease={handleIncrease}
+                onDecrease={handleDecrease}
+                onRemove={handleRemove}
+              />
+            ))}
           </div>
-          <div className="cart-right">
-            <h2>Order Summary</h2>
-            <div className="summary-row">
-              <span>Total Items:</span> <strong>{totalItems}</strong>
-            </div>
-            <div className="summary-row">
-              <span>Total Price:</span> <strong>${totalPrice}</strong>
-            </div>
 
-            <ButtonGroup sx={{ mt: 2 }}>
-              <Button variant="contained" component={Link} to="/checkout">
-                Checkout
-              </Button>
-              <Button color="error" onClick={handleClearAll}>
-                Clear All
-              </Button>
-            </ButtonGroup>
-          </div>
+          <CartSummary items={cart} onClear={handleClear} />
         </div>
       )}
 
       <Snackbar
-        open={toast.open}
-        autoHideDuration={3000}
-        onClose={() => setToast({ ...toast, open: false })}
+        open={Boolean(toast)}
+        autoHideDuration={TOAST_MS}
+        onClose={() => setToast(null)}
         anchorOrigin={{ vertical: "top", horizontal: "center" }}
       >
         <Alert
-          onClose={() => setToast({ ...toast, open: false })}
-          severity={toast.severity}
+          onClose={() => setToast(null)}
+          severity={toast?.severity || "info"}
           variant="filled"
         >
-          {toast.message}
+          {toast?.message}
         </Alert>
       </Snackbar>
     </>

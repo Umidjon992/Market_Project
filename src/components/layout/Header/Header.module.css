@@ -1,52 +1,57 @@
-.Head {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(15px);
-  height: 60px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow:
-    rgba(0, 0, 0, 0.16) 0px 10px 36px 0px,
-    rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
-  padding: 10px 20px;
+.header {
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
   z-index: 100;
-  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(15px);
+  box-shadow:
+    rgba(0, 0, 0, 0.16) 0px 10px 36px 0px,
+    rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
 }
-.Logo .link_logo h1 {
+
+.logo {
   font-size: 38px;
-  color: black;
-  position: relative;
-}
-.span {
+  font-weight: 700;
   color: #000;
+  text-decoration: none;
 }
+
+.logoAccent {
+  color: blue;
+}
+
 .nav {
   display: flex;
   gap: 20px;
   list-style: none;
 }
+
+/* Menu link with a line that grows from the middle on hover */
 .link {
-  color: rgb(74, 74, 220);
-  text-decoration: none;
   position: relative;
   display: inline-block;
   padding-bottom: 2px;
+  color: rgb(74, 74, 220);
+  text-decoration: none;
   transition: color 0.3s ease;
 }
 
 .link::after {
   content: "";
   position: absolute;
+  left: 50%;
+  bottom: 0;
   width: 0;
   height: 2px;
-  background: linear-gradient(90deg, #5d5df7, #3f3ff0);
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 0;
   border-radius: 2px;
+  background: linear-gradient(90deg, #5d5df7, #3f3ff0);
+  transform: translateX(-50%);
   transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -58,23 +63,25 @@
   width: 100%;
 }
 
-/* Desktop: the wrapper disappears, nav and buttons sit directly in the header */
+/* Desktop: the wrapper disappears, the menu and buttons sit directly in
+   the header */
 .menu {
   display: contents;
 }
 
-.Head .burger {
+.header .burger {
   display: none;
 }
 
-/* MOBILE */
-@media (max-width: 960px) {
-  .Head .burger {
+/* Phones, tablets and narrow windows: the menu drops down from the burger
+   button. Below 1100px the logo, menu and buttons no longer fit in a row. */
+@media (max-width: 1100px) {
+  .header .burger {
     display: inline-flex;
     color: #000;
   }
 
-  .Logo .link_logo h1 {
+  .logo {
     font-size: 28px;
   }
 
@@ -88,12 +95,12 @@
     align-items: center;
     gap: 18px;
     padding: 20px 16px;
-    background: #fff;
     border-radius: 16px;
+    background: #fff;
     box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px;
   }
 
-  .menu.open {
+  .menuOpen {
     display: flex;
   }
 
@@ -104,7 +111,7 @@
     font-size: 18px;
   }
 
-  .btns {
+  .actions {
     max-width: 100%;
   }
 }
