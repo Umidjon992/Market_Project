@@ -2,7 +2,20 @@
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  font-family: sans-serif;
+}
+
+/* One typeface for the whole site. MUI components get the same one
+   through the theme in main.jsx. */
+:root {
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font);
 }
 
 body {
@@ -14,6 +27,9 @@ body {
    and a short fade-in on every page change */
 .page {
   min-height: 100vh;
+  /* Space above the footer; About and Contact pull their grey background
+     over it with a negative margin */
+  padding-bottom: 40px;
   animation: page-in 0.25s ease-out;
 }
 

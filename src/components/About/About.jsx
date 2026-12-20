@@ -1,137 +1,166 @@
-// About.jsx
-import React from 'react'
-import { Box, Chip, Button, Typography, Divider } from '@mui/material'
-import { Link } from 'react-router-dom'
+import { Button } from "@mui/material";
+import { Link } from "react-router-dom";
+import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
+import SellOutlinedIcon from "@mui/icons-material/SellOutlined";
+import ReplayOutlinedIcon from "@mui/icons-material/ReplayOutlined";
+import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
+import { PageHero } from "../../ui";
+import useProducts from "../../hooks/useProducts";
+import styles from "./About.module.css";
+
+const FEATURES = [
+  {
+    icon: <LocalShippingOutlinedIcon />,
+    title: "Fast delivery",
+    text: "Orders are packed the same day and brought to your door by courier.",
+  },
+  {
+    icon: <SellOutlinedIcon />,
+    title: "Fair prices",
+    text: "The price on the card is the price you pay. No hidden fees at checkout.",
+  },
+  {
+    icon: <ReplayOutlinedIcon />,
+    title: "Easy returns",
+    text: "Every product page shows its return policy before you buy.",
+  },
+  {
+    icon: <SupportAgentOutlinedIcon />,
+    title: "Friendly support",
+    text: "A question about an order? Write to us and we will help.",
+  },
+];
+
+const STEPS = [
+  {
+    title: "Find it",
+    text: "Search the catalogue or pick a category, then sort by price or rating.",
+  },
+  {
+    title: "Add to cart",
+    text: "Choose the quantity. Your cart is saved, so you can come back later.",
+  },
+  {
+    title: "Get it delivered",
+    text: "Fill in the address and pay the courier by cash or card.",
+  },
+];
 
 const About = () => {
+  const { data } = useProducts();
+
+  // Real numbers from the catalogue; a dash while it loads
+  const productCount = data.length || "—";
+  const categoryCount = new Set(data.map((x) => x.category)).size || "—";
+
+  const stats = [
+    { value: productCount, label: "Products" },
+    { value: categoryCount, label: "Categories" },
+    { value: "2024", label: "Founded" },
+    { value: "24/7", label: "Online ordering" },
+  ];
+
   return (
-    <Box sx={{ background: '#f0f4ff', minHeight: '100vh' }}>
+    <div className={styles.page}>
+      <PageHero
+        label="About us"
+        title="Welcome to"
+        accent="FastExpress"
+        subtitle="An online store with one simple idea: shopping should be quick and clear."
+      />
 
-      {/* Hero */}
-      <Box sx={{
-        background: '#0a1628',
-        px: { xs: 3, md: 8 },
-        py: { xs: 6, md: 9 },
-        position: 'relative',
-        overflow: 'hidden',
-        '&::before': {
-          content: '""', position: 'absolute',
-          right: -60, top: -60,
-          width: 320, height: 320,
-          borderRadius: '50%', background: '#1565c022',
-        },
-      }}>
-        <Typography sx={{
-          fontSize: 11, letterSpacing: 3,
-          textTransform: 'uppercase', color: '#64b5f6',
-          mb: 2, display: 'flex', alignItems: 'center', gap: 1.5,
-          '&::before': { content: '""', width: 28, height: 1, background: '#64b5f6', display: 'block' },
-        }}>
-          About us
-        </Typography>
+      <div className={styles.container}>
+        {/* Numbers */}
+        <div className={styles.stats}>
+          {stats.map((stat) => (
+            <div key={stat.label} className={styles.stat}>
+              <span className={styles.statValue}>{stat.value}</span>
+              <span className={styles.statLabel}>{stat.label}</span>
+            </div>
+          ))}
+        </div>
 
-        <Typography variant="h1" sx={{
-          fontFamily: "'Playfair Display', serif",
-          fontSize: { xs: 36, md: 58 },
-          fontWeight: 700, color: '#fff', lineHeight: 1.15,
-          mb: 2, maxWidth: 560,
-          '& em': { fontStyle: 'italic', color: '#64b5f6' },
-        }}>
-          Welcome to <em>FastExpress</em>
-        </Typography>
+        {/* Who we are */}
+        <section className={styles.story}>
+          <div>
+            <h2 className={styles.heading}>Who we are</h2>
+            <p>
+              FastExpress brings beauty, electronics, groceries and home goods
+              together in one catalogue. You can find what you need with search
+              and category filters, compare products by rating and reviews, and
+              keep everything in a cart that waits for you.
+            </p>
+            <p>
+              We keep the store simple on purpose: clear prices, honest stock
+              information and a checkout that takes a minute.
+            </p>
+            <div className={styles.actions}>
+              <Button component={Link} to="/product" variant="contained">
+                Browse products
+              </Button>
+              <Button component={Link} to="/contact" variant="outlined">
+                Contact us
+              </Button>
+            </div>
+          </div>
 
-        <Typography sx={{ fontSize: 15, color: '#90a4ae', fontWeight: 300 }}>
-          Fast delivery, fair prices, no fuss.
-        </Typography>
+          <img
+            className={styles.storyImage}
+            src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=900&q=70"
+            alt=""
+            loading="lazy"
+          />
+        </section>
 
-        <Chip
-          label="Active since 2024"
-          size="small"
-          sx={{
-            mt: 3.5, background: '#1565c033',
-            border: '1px solid #1976d2',
-            color: '#90caf9', fontSize: 12, letterSpacing: 1,
-          }}
-        />
-      </Box>
+        {/* Why us */}
+        <section className={styles.section}>
+          <h2 className={styles.heading}>Why FastExpress</h2>
+          <div className={styles.features}>
+            {FEATURES.map((feature) => (
+              <div key={feature.title} className={styles.feature}>
+                <span className={styles.featureIcon}>{feature.icon}</span>
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      {/* Info */}
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '0.9fr 1.6fr' } }}>
+        {/* How it works */}
+        <section className={styles.section}>
+          <h2 className={styles.heading}>How it works</h2>
+          <ol className={styles.steps}>
+            {STEPS.map((step, index) => (
+              <li key={step.title} className={styles.step}>
+                <span className={styles.stepNumber}>{index + 1}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-        {/* Chap panel */}
-        <Box sx={{
-          background: '#1565c0', p: { xs: 4, md: '50px 40px' },
-          display: 'flex', flexDirection: 'column',
-          justifyContent: 'space-between', minHeight: 380,
-          position: 'relative', overflow: 'hidden',
-          '&::before': {
-            content: '""', position: 'absolute',
-            bottom: -40, right: -40,
-            width: 180, height: 180,
-            borderRadius: '50%', background: '#ffffff0d',
-          },
-        }}>
-          <Box>
-            <Typography sx={{ fontSize: 11, letterSpacing: 3, textTransform: 'uppercase', color: '#90caf9', mb: 1 }}>
-              Founded
-            </Typography>
-            <Typography sx={{ fontFamily: "'Playfair Display', serif", fontSize: 58, fontWeight: 700, color: '#fff', lineHeight: 1 }}>
-              2024
-            </Typography>
-            <Typography sx={{ fontSize: 13, color: '#bbdefb', mt: 0.8, fontWeight: 300 }}>
-              Built with passion
-            </Typography>
-          </Box>
+        {/* Call to action */}
+        <section className={styles.cta}>
+          <div>
+            <h2>Ready to start shopping?</h2>
+            <p>The whole catalogue is one click away.</p>
+          </div>
+          <Button
+            component={Link}
+            to="/product"
+            variant="contained"
+            size="large"
+            className={styles.ctaButton}
+          >
+            Open the catalogue
+          </Button>
+        </section>
+      </div>
+    </div>
+  );
+};
 
-          <Divider sx={{ borderColor: '#ffffff22', my: 3 }} />
-
-          <Box>
-            <Typography sx={{ fontSize: 11, letterSpacing: 3, textTransform: 'uppercase', color: '#90caf9', mb: 1 }}>
-              Products
-            </Typography>
-            <Typography sx={{ fontFamily: "'Playfair Display', serif", fontSize: 40, fontWeight: 700, color: '#fff', lineHeight: 1 }}>
-              190+
-            </Typography>
-            <Typography sx={{ fontSize: 13, color: '#bbdefb', mt: 0.8, fontWeight: 300 }}>
-              Items available
-            </Typography>
-          </Box>
-        </Box>
-
-        {/* O'ng panel */}
-        <Box sx={{
-          background: '#fff', p: { xs: 4, md: '50px 52px' },
-          display: 'flex', flexDirection: 'column', justifyContent: 'center',
-          borderTop: '1px solid #e3eaf5',
-        }}>
-          <Typography variant="h2" sx={{
-            fontFamily: "'Playfair Display', serif",
-            fontSize: 26, fontWeight: 700, color: '#0d1b3e', mb: 0.5,
-          }}>
-            Who we are
-          </Typography>
-
-          <Box sx={{ width: 36, height: 3, background: '#1976d2', borderRadius: 1, my: 1.8 }} />
-
-          <Typography sx={{ fontSize: 14, lineHeight: 1.85, color: '#546e7a', fontWeight: 300 }}>
-            FastExpress is an online store with one simple idea: shopping should
-            be quick and clear. Browse beauty, electronics, groceries and home
-            goods in one catalogue, find what you need with search and category
-            filters, and keep everything in a cart that waits for you.
-          </Typography>
-
-          <Box sx={{ display: 'flex', gap: 1.5, mt: 3.5, flexWrap: 'wrap' }}>
-            <Button component={Link} to="/product" variant="contained" sx={{ background: '#1976d2', '&:hover': { background: '#1565c0' } }}>
-              Browse products
-            </Button>
-            <Button component={Link} to="/contact" variant="outlined" sx={{ borderColor: '#1976d2', color: '#1976d2' }}>
-              Contact us
-            </Button>
-          </Box>
-        </Box>
-      </Box>
-    </Box>
-  )
-}
-
-export default About
+export default About;

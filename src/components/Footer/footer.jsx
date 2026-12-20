@@ -18,7 +18,6 @@ const Footer = () => {
         textAlign: "center",
         background: "#0d47a1",
         color: "white",
-        marginTop: "40px",
       }}
     >
       <h3 style={{ margin: 0, fontWeight: "600" }}>FastExpress</h3>
