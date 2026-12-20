@@ -11,25 +11,29 @@ const CATEGORIES = [
   { label: "Smartphones", value: "smartphones" },
   { label: "Laptops", value: "laptops" },
   { label: "Fragrances", value: "fragrances" },
-  { label: "Skincare", value: "skincare" },
+  { label: "Skincare", value: "skin-care" },
   { label: "Groceries", value: "groceries" },
   { label: "Home Decoration", value: "home-decoration" },
 ];
 
+const PAGE_SIZE = 20;
+
 const ProductList = () => {
   const [data, setData] = useState([]);
-  const [filter, setFilter] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
+  const [visible, setVisible] = useState(PAGE_SIZE);
 
   useEffect(() => {
     const getProducts = async () => {
       try {
-        const res = await fetch("https://dummyjson.com/products");
+        // limit=0 returns the whole catalogue, so every category has products
+        const res = await fetch(
+          "https://dummyjson.com/products?limit=0&select=id,title,price,thumbnail,category"
+        );
         const json = await res.json();
-        setData(json.products);
-        setFilter(json.products);
+        setData(json.products || []);
       } catch (error) {
         console.log(error);
       } finally {
@@ -39,28 +43,21 @@ const ProductList = () => {
     getProducts();
   }, []);
 
-  const applyFilters = (category, query) => {
-    let result = data;
-    if (category !== "All") {
-      result = result.filter((x) => x.category === category);
-    }
-    if (query.trim()) {
-      result = result.filter((x) =>
-        x.title.toLowerCase().includes(query.toLowerCase())
-      );
-    }
-    setFilter(result);
-  };
+  const query = searchQuery.trim().toLowerCase();
+  const filter = data.filter(
+    (x) =>
+      (activeCategory === "All" || x.category === activeCategory) &&
+      (!query || x.title.toLowerCase().includes(query))
+  );
 
   const handleCategory = (value) => {
     setActiveCategory(value);
-    applyFilters(value, searchQuery);
+    setVisible(PAGE_SIZE);
   };
 
   const handleSearch = (e) => {
-    const query = e.target.value;
-    setSearchQuery(query);
-    applyFilters(activeCategory, query);
+    setSearchQuery(e.target.value);
+    setVisible(PAGE_SIZE);
   };
 
   return (
@@ -117,12 +114,13 @@ const ProductList = () => {
         ) : filter.length === 0 ? (
           <p className={styles.notFound}>Product not found</p>
         ) : (
-          filter.map((product) => (
+          filter.slice(0, visible).map((product) => (
             <div key={product.id} className={styles.productCard}>
               <img
                 className={styles.productCardImg}
                 src={product.thumbnail}
                 alt={product.title}
+                loading="lazy"
               />
 
               <h3>{product.title.slice(0, 40)}...</h3>
@@ -141,6 +139,17 @@ const ProductList = () => {
           ))
         )}
       </div>
+
+      {!loading && filter.length > visible && (
+        <Stack alignItems="center" sx={{ mt: 4 }}>
+          <Button
+            variant="outlined"
+            onClick={() => setVisible(visible + PAGE_SIZE)}
+          >
+            Show more ({filter.length - visible} left)
+          </Button>
+        </Stack>
+      )}
     </div>
   );
 };

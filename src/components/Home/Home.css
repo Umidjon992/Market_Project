@@ -1,5 +1,9 @@
 .home-section {
-  background-image: url("https://www.coursevox.com/store/1167/6179a579f91da881be2c758b_morningbrewShVipPImS6kunsplash_5c8728bacb20daf02414ecbdf89e0418_2000-1699777146680.png");
+  /* Dark overlay keeps the text readable; the solid colour shows if the image fails */
+  background-color: #0a1628;
+  background-image:
+    linear-gradient(rgba(10, 22, 40, 0.55), rgba(10, 22, 40, 0.55)),
+    url("https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80&w=1920");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

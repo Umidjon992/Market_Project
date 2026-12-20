@@ -40,6 +40,8 @@ const Cart = () => {
     .reduce((sum, item) => sum + item.price * item.qty, 0)
     .toFixed(2);
 
+  const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+
   const showToast = (message, severity = "success") => {
     setToast({ open: true, message, severity });
   };
@@ -111,7 +113,7 @@ const Cart = () => {
           <div className="cart-right">
             <h2>Order Summary</h2>
             <div className="summary-row">
-              <span>Total Items:</span> <strong>{cart.length}</strong>
+              <span>Total Items:</span> <strong>{totalItems}</strong>
             </div>
             <div className="summary-row">
               <span>Total Price:</span> <strong>${totalPrice}</strong>

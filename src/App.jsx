@@ -1,6 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import { ToTop } from "./ui";
-import { About, Cart, Contact, Error, Footer, Header, Home, ProductList, ProductPage } from "./components";
+import { About, Cart, Contact, Error, Footer, Header, Home, Login, ProductList, Register, ProductPage } from "./components";
 
 const App = () => {
   return (
@@ -12,8 +12,10 @@ const App = () => {
         <Route path="/product" element={<ProductList />} />
         <Route path="/product/:id" element={<ProductPage />} />
         <Route path="/cart" element={<Cart />} />
-        <Route path="*" element={<Error />} />
         <Route path="/about" element={<About />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="*" element={<Error />} />
       </Routes>
       <ToTop />
       <Footer />

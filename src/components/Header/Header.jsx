@@ -1,8 +1,12 @@
-import React from "react";
-import { Button, ButtonGroup } from "@mui/material";
+import React, { useState } from "react";
+import { Badge, Button, ButtonGroup, IconButton } from "@mui/material";
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
 import { Link } from "react-router-dom";
 import "./style.css";
 import { motion, useScroll, useTransform } from "motion/react";
+import { useDispatch, useSelector } from "react-redux";
+import { logoutUser } from "../../redux/actions";
 
 const navLinks = [
   { name: "Home", to: "/" },
@@ -13,6 +17,12 @@ const navLinks = [
 
 const Header = () => {
   const { scrollY } = useScroll();
+  const user = useSelector((state) => state.auth);
+  const dispatch = useDispatch();
+  const cartCount = useSelector((state) =>
+    state.cart.reduce((sum, item) => sum + item.qty, 0)
+  );
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const width = useTransform(scrollY, [0, 100], ["100%", "90%"]);
   const borderRadius = useTransform(scrollY, [0, 100], ["0px", "50px"]);
@@ -25,6 +35,7 @@ const Header = () => {
           to={"/"}
           className="link_logo"
           style={{ color: "black", textDecoration: "none" }}
+          onClick={() => setMenuOpen(false)}
         >
           <h1>
             <span style={{ color: "blue" }}>Fast</span>
@@ -33,6 +44,21 @@ const Header = () => {
         </Link>
       </div>
 
+      <IconButton
+        className="burger"
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        {menuOpen ? <CloseIcon /> : <MenuIcon />}
+      </IconButton>
+
+      {/* On desktop this wrapper is invisible; on mobile it is the dropdown.
+          Any click inside (a link or a button) closes it. */}
+      <div
+        className={menuOpen ? "menu open" : "menu"}
+        onClick={() => setMenuOpen(false)}
+      >
       <ul className="nav">
         {navLinks.map((item) => (
           <li className="nav_li" key={item.to}>
@@ -46,6 +72,9 @@ const Header = () => {
       <div className="btns">
         <ButtonGroup variant="contained" aria-label="Basic button group">
           <Button
+            {...(user
+              ? { sx: { pointerEvents: "none" } }
+              : { component: Link, to: "/login" })}
             startIcon={
               <svg
                 className="w-6 h-6"
@@ -66,10 +95,13 @@ const Header = () => {
               </svg>
             }
           >
-            Login
+            {user ? user.firstName || user.username : "Login"}
           </Button>
 
           <Button
+            {...(user
+              ? { onClick: () => dispatch(logoutUser()) }
+              : { component: Link, to: "/register" })}
             startIcon={
               <svg
                 className="w-6 h-6"
@@ -88,12 +120,15 @@ const Header = () => {
               </svg>
             }
           >
-            Register
+            {user ? "Logout" : "Register"}
           </Button>
 
-          <Link to="/cart">
-            <Button
+          <Button
+              component={Link}
+              to="/cart"
+              aria-label={`Cart, ${cartCount} items`}
               startIcon={
+                <Badge badgeContent={cartCount} color="error">
                 <svg
                   className="w-6 h-6"
                   aria-hidden="true"
@@ -111,12 +146,13 @@ const Header = () => {
                     d="M5 4h1.5L9 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8.5-3h9.25L19 7H7.312"
                   />
                 </svg>
+                </Badge>
               }
             >
               Cart
             </Button>
-          </Link>
         </ButtonGroup>
+      </div>
       </div>
     </motion.header>
   );
