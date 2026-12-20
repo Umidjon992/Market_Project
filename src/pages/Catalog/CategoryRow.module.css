@@ -1,0 +1,64 @@
+/* Category pills: one row that scrolls sideways, with arrows instead of
+   a scrollbar */
+.categoryRow {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+.categories::-webkit-scrollbar {
+  display: none;
+}
+
+/* Soft edge on the side where more categories are hidden */
+.fadeLeft {
+  mask-image: linear-gradient(to right, transparent, #000 56px);
+}
+
+.fadeRight {
+  mask-image: linear-gradient(to left, transparent, #000 56px);
+}
+
+.fadeLeft.fadeRight {
+  mask-image: linear-gradient(
+  to right,
+  transparent,
+  #000 56px,
+  #000 calc(100% - 56px),
+  transparent
+  );
+}
+
+.categoryRow .categoryArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  background: #fff;
+  border: 1px solid #dfe3ea;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.categoryRow .categoryArrow:hover {
+  background: #f0f4ff;
+}
+
+.categoryArrowLeft {
+  left: -6px;
+}
+
+.categoryArrowRight {
+  right: -6px;
+}
+
+.categories > * {
+  flex-shrink: 0;
+}

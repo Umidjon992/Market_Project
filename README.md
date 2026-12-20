@@ -76,14 +76,42 @@ npm test
 
 ## 📁 Project Structure
 
+Each folder has one job. Imports from another folder start with `@/`,
+which means `src/` (for example `@/store/actions`).
+
 ```
 src/
-  components/   pages and layout (Home, Product, Cart, Checkout, Favorites, Profile, Auth, About, Contact, Header, Footer)
-  hooks/        shared hooks (product catalogue loader)
-  redux/        actions, reducers (cart, auth, orders, favorites) and their tests
-  store/        Redux store
-  ui/           small shared UI (scroll-to-top button, page titles and scroll reset)
+  main.jsx        entry point: router, store and theme around the app
+  app/            the frame of the site
+    App.jsx         header + current page + footer
+    routes.js       every page address, its title and lazy loading
+    RouteEffects.jsx  tab titles and scroll position on navigation
+    theme.js        MUI theme (font)
+  pages/          one folder per page, with its own styles and helpers
+    Home/  Catalog/  Product/  Cart/  Checkout/  Favorites/
+    Profile/  Auth/ (Login, Register)  About/  Contact/  NotFound/
+  components/     pieces used by several pages
+    layout/         Header, Footer
+    products/       ProductCard, ProductGrid, FavoriteButton
+    ui/             PageContainer, PageHero, PageLoader, ScrollTopButton
+  store/          Redux: actions.js, reducers/ (auth, cart, favorites, orders)
+                  and saving to the browser in index.js
+  api/            all requests to DummyJSON (client, products, auth)
+  hooks/          useProducts: the catalogue, loaded once for all pages
+  lib/            storage.js: safe localStorage / sessionStorage helpers
+  styles/         global styles
 ```
+
+Where to look:
+
+| I want to change…                    | Open                          |
+| ------------------------------------ | ----------------------------- |
+| a page                               | `src/pages/<Page>/`           |
+| add a page or change an address      | `src/app/routes.js`           |
+| the header or footer                 | `src/components/layout/`      |
+| how a product card looks             | `src/components/products/`    |
+| cart, favorites or orders logic      | `src/store/reducers/`         |
+| where data comes from                | `src/api/`                    |
 
 ---
 

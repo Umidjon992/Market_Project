@@ -1,31 +1,26 @@
 import { useEffect, useState } from "react";
-
-const URL =
-  "https://dummyjson.com/products?limit=0&select=id,title,price,thumbnail,category,rating";
+import { getProducts } from "@/api/products";
 
 // The catalogue is requested once and shared by every page that needs it
-let cache = null;
+let request = null; // the request in flight
 let loaded = null; // the finished list, readable without waiting
 
 const loadProducts = () => {
-  if (!cache) {
-    cache = fetch(URL)
-      .then((res) => {
-        if (!res.ok) throw new Error(`Products: HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((json) => {
-        loaded = json.products || [];
-        return loaded;
+  if (!request) {
+    request = getProducts()
+      .then((products) => {
+        loaded = products;
+        return products;
       })
       .catch((error) => {
-        cache = null; // let the next page try again
+        request = null; // let the next page try again
         throw error;
       });
   }
-  return cache;
+  return request;
 };
 
+// Returns the whole catalogue: { data, loading, error }
 const useProducts = () => {
   const [data, setData] = useState(loaded || []);
   const [loading, setLoading] = useState(!loaded);

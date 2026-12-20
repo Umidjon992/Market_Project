@@ -1,0 +1,15 @@
+/* As many 230px columns as fit */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  /* Two cards per row on phones */
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}

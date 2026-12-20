@@ -1,0 +1,29 @@
+.filters {
+  display: flex;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.sort {
+  flex-shrink: 0;
+  min-width: 200px;
+}
+
+.empty {
+  width: 100%;
+  margin-top: 20px;
+  text-align: center;
+  color: #888;
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+@media (max-width: 600px) {
+  .filters {
+    flex-direction: column;
+  }
+}

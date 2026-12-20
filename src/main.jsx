@@ -1,18 +1,11 @@
 import { createRoot } from "react-dom/client";
-import App from "./App.jsx";
 import { BrowserRouter } from "react-router-dom";
-import "./index.css";
 import { Provider } from "react-redux";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
-import { store } from "./store/store.js";
-
-// MUI components use the same typeface as the rest of the site (index.css)
-const theme = createTheme({
-  typography: {
-    fontFamily:
-      '"Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif',
-  },
-});
+import { ThemeProvider } from "@mui/material/styles";
+import App from "@/app/App";
+import theme from "@/app/theme";
+import { store } from "@/store";
+import "@/styles/index.css";
 
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
@@ -21,5 +14,5 @@ createRoot(document.getElementById("root")).render(
         <App />
       </ThemeProvider>
     </Provider>
-  </BrowserRouter>
+  </BrowserRouter>,
 );
