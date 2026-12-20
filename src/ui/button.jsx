@@ -22,9 +22,8 @@ const ToTop = () => {
 
   return (
     <HideOnScroll>
-      <button className="toTopBtn" onClick={scrollTop}>
+      <button className="toTopBtn" onClick={scrollTop} aria-label="Back to top">
         <svg
-          class="w-6 h-6 text-gray-800 dark:text-white"
           aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           width="24"
@@ -34,9 +33,9 @@ const ToTop = () => {
         >
           <path
             stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
             d="m5 15 7-7 7 7"
           />
         </svg>

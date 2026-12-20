@@ -1,7 +1,7 @@
 // About.jsx
 import React from 'react'
 import { Box, Chip, Button, Typography, Divider } from '@mui/material'
-import style from './About.module.css'
+import { Link } from 'react-router-dom'
 
 const About = () => {
   return (
@@ -37,11 +37,11 @@ const About = () => {
           mb: 2, maxWidth: 560,
           '& em': { fontStyle: 'italic', color: '#64b5f6' },
         }}>
-          Welcome to our <em>Website</em>
+          Welcome to <em>FastExpress</em>
         </Typography>
 
         <Typography sx={{ fontSize: 15, color: '#90a4ae', fontWeight: 300 }}>
-          Wana see something cool?
+          Fast delivery, fair prices, no fuss.
         </Typography>
 
         <Chip
@@ -90,7 +90,7 @@ const About = () => {
               Products
             </Typography>
             <Typography sx={{ fontFamily: "'Playfair Display', serif", fontSize: 40, fontWeight: 700, color: '#fff', lineHeight: 1 }}>
-              200+
+              190+
             </Typography>
             <Typography sx={{ fontSize: 13, color: '#bbdefb', mt: 0.8, fontWeight: 300 }}>
               Items available
@@ -114,17 +114,17 @@ const About = () => {
           <Box sx={{ width: 36, height: 3, background: '#1976d2', borderRadius: 1, my: 1.8 }} />
 
           <Typography sx={{ fontSize: 14, lineHeight: 1.85, color: '#546e7a', fontWeight: 300 }}>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Necessitatibus
-            enim odio quae nihil, voluptatem fugiat sint similique quos earum alias
-            hic eligendi facilis accusamus nemo labore ea cupiditate ipsum? Reiciendis
-            reprehenderit assumenda, perspiciatis repudiandae quia quae exercitationem.
+            FastExpress is an online store with one simple idea: shopping should
+            be quick and clear. Browse beauty, electronics, groceries and home
+            goods in one catalogue, find what you need with search and category
+            filters, and keep everything in a cart that waits for you.
           </Typography>
 
           <Box sx={{ display: 'flex', gap: 1.5, mt: 3.5, flexWrap: 'wrap' }}>
-            <Button variant="contained" sx={{ background: '#1976d2', '&:hover': { background: '#1565c0' } }}>
-              Learn more
+            <Button component={Link} to="/product" variant="contained" sx={{ background: '#1976d2', '&:hover': { background: '#1565c0' } }}>
+              Browse products
             </Button>
-            <Button variant="outlined" sx={{ borderColor: '#1976d2', color: '#1976d2' }}>
+            <Button component={Link} to="/contact" variant="outlined" sx={{ borderColor: '#1976d2', color: '#1976d2' }}>
               Contact us
             </Button>
           </Box>

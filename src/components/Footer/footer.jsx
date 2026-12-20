@@ -22,7 +22,7 @@ const Footer = () => {
     >
       <h3 style={{ margin: 0, fontWeight: "600" }}>FastExpress</h3>
       <p style={{ margin: "5px 0 0", fontSize: "14px", opacity: 0.9 }}>
-        © {new Date().getFullYear()} NasExpress. All rights reserved.
+        © {new Date().getFullYear()} FastExpress. All rights reserved.
       </p>
       <ul className="nav_foot">
         {navLinks.map((item) => (

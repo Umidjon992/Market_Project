@@ -69,16 +69,18 @@ const ProductList = () => {
         fullWidth
         size="small"
         variant="outlined"
-        placeholder="Mahsulot qidirish..."
+        placeholder="Search products..."
         value={searchQuery}
         onChange={handleSearch}
         sx={{ mb: 2 }}
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <SearchIcon fontSize="small" />
-            </InputAdornment>
-          ),
+        slotProps={{
+          input: {
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon fontSize="small" />
+              </InputAdornment>
+            ),
+          },
         }}
       />
 
@@ -123,7 +125,11 @@ const ProductList = () => {
                 loading="lazy"
               />
 
-              <h3>{product.title.slice(0, 40)}...</h3>
+              <h3>
+                {product.title.length > 40
+                  ? `${product.title.slice(0, 40)}...`
+                  : product.title}
+              </h3>
 
               <p>${product.price}</p>
 

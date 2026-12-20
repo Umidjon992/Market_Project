@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useParams, NavLink } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import styles from "./Product.module.css";
@@ -29,8 +29,11 @@ const Product = () => {
 
   useEffect(() => {
     const getProduct = async () => {
+      setLoading(true);
+      setProduct(null);
       try {
         const res = await fetch(`https://dummyjson.com/products/${id}`);
+        if (!res.ok) throw new Error(`Product ${id}: HTTP ${res.status}`);
         const data = await res.json();
         setProduct(data);
       } catch (e) {
@@ -84,6 +87,11 @@ const Product = () => {
             </div>
           </div>
         </div>
+      ) : !product ? (
+        <p className={styles.notFound}>
+          Product not found. It may have been removed, or the connection
+          failed.
+        </p>
       ) : (
         <div className={styles.productDetails}>
           <div>
@@ -105,9 +113,13 @@ const Product = () => {
                 Add to Cart
               </Button>
 
-              <NavLink to="/cart">
-                <Button className={styles.addCartBtn}>Go to Cart</Button>
-              </NavLink>
+              <Button
+                component={Link}
+                to="/cart"
+                className={styles.addCartBtn}
+              >
+                Go to Cart
+              </Button>
             </ButtonGroup>
           </div>
         </div>

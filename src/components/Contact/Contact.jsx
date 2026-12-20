@@ -5,7 +5,7 @@ import styles from "./contact.module.css";
 
 const contactInfo = [
   { name: "Phone", emod: "📞", info: "+1 (555) 123-4567" },
-  { name: "Email", emod: "✉️", info: "info@nasexpress.com" },
+  { name: "Email", emod: "✉️", info: "info@fastexpress.com" },
   { name: "Address", emod: "📍", info: "123 Express Street Business District City, State 12345" },
 ];
 
@@ -45,7 +45,7 @@ const Contact = () => {
     <div className={styles.contactContainer}>
       <div className={styles.contactHero}>
         <div className={styles.container}>
-          <h1 className={styles.contactTitle}>Contact Nasexpress</h1>
+          <h1 className={styles.contactTitle}>Contact FastExpress</h1>
           <p className={styles.contactSubtitle}>
             Get in touch with us for any inquiries or support
           </p>

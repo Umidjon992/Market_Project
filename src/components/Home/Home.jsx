@@ -1,6 +1,6 @@
 import "./Home.css";
 import Products from "../Product/ProductList";
-import { Button, ButtonGroup } from "@mui/material";
+import { Button } from "@mui/material";
 import { Link } from "react-router-dom";
 
 const Home = () => {
@@ -8,8 +8,8 @@ const Home = () => {
     <div>
       <section className="home-section">
         <div className="info">
-          <h1>Welcome to My FastExpress</h1>
-          <p>It is my Favourite thing to sress</p>
+          <h1>Welcome to FastExpress</h1>
+          <p>Everything you need, delivered fast</p>
 
           <div style={{display: "flex", justifyContent: "center"}}>
               <Link to={"/product"}>
