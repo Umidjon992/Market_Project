@@ -310,3 +310,11 @@
     justify-content: center;
   }
 }
+
+.related {
+  margin-top: 40px;
+}
+
+.related h3 {
+  font-size: 20px;
+}

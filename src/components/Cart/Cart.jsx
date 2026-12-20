@@ -1,8 +1,20 @@
 import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { deleteCart, addCart, clearCart } from "../../redux/actions";
+import {
+  deleteCart,
+  addCart,
+  clearCart,
+  removeCart,
+} from "../../redux/actions";
 import "./cart.css";
-import { Button, ButtonGroup, Snackbar, Alert } from "@mui/material";
+import {
+  Button,
+  ButtonGroup,
+  IconButton,
+  Snackbar,
+  Alert,
+} from "@mui/material";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import { Link } from "react-router-dom";
 
 const Cart = () => {
@@ -28,6 +40,11 @@ const Cart = () => {
   const handleAdd = (item) => {
     dispatch(addCart(item));
     showToast(`Added: "${item.title}"`, "info");
+  };
+
+  const handleRemove = (item) => {
+    dispatch(removeCart(item));
+    showToast(`Removed: "${item.title}"`, "error");
   };
 
   const handleDelete = (item) => {
@@ -74,10 +91,27 @@ const Cart = () => {
                     ${item.price} <span className="qty">x{item.qty}</span>{" "}
                   </p>
                   <ButtonGroup sx={{ mt: 1 }}>
-                    <Button onClick={() => handleDelete(item)}>-</Button>
-                    <Button onClick={() => handleAdd(item)}>+</Button>{" "}
-                  </ButtonGroup>{" "}
-                </div>{" "}
+                    <Button
+                      aria-label="Decrease quantity"
+                      onClick={() => handleDelete(item)}
+                    >
+                      -
+                    </Button>
+                    <Button
+                      aria-label="Increase quantity"
+                      onClick={() => handleAdd(item)}
+                    >
+                      +
+                    </Button>
+                  </ButtonGroup>
+                </div>
+                <IconButton
+                  className="cart-remove"
+                  aria-label={`Remove ${item.title} from cart`}
+                  onClick={() => handleRemove(item)}
+                >
+                  <DeleteOutlineIcon />
+                </IconButton>
               </div>
             ))}{" "}
           </div>

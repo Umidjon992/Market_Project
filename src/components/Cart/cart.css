@@ -155,3 +155,13 @@
     font-size: 17px;
   }
 }
+
+.cart-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item .cart-remove {
+  align-self: flex-start;
+  color: #c62828;
+}

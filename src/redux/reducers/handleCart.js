@@ -37,6 +37,9 @@ export const cartReducer = (state = initialState, action) => {
       );
     }
 
+    case "REMOVEITEM":
+      return state.filter((x) => x.id !== product.id);
+
     case "CLEAR_CART":
       return [];
 

@@ -13,8 +13,8 @@
 ## ✨ Features
 
 * **🛍️ Catalogue:** all products from the API, shown 20 at a time with a "Show more" button.
-* **🔎 Search, categories and sorting:** filter products by title and category, sort by price or rating.
-* **📄 Product page:** image gallery, rating, stock, delivery info and reviews, with "Add to Cart".
+* **🔎 Search, categories and sorting:** filter products by title and category, sort by price or rating; the filters are kept in the page address.
+* **📄 Product page:** image gallery, rating, stock, delivery info, reviews and similar products, with "Add to Cart".
 * **🛒 Cart and checkout:** change quantities, keep the cart after a page reload, fill in delivery details and get an order confirmation.
 * **👤 Login and Register:** forms with validation, using the DummyJSON demo auth.
 * **❤️ Favorites:** save products with the heart button and find them on the Favorites page.

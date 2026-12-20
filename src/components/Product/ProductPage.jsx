@@ -7,6 +7,7 @@ import { Button, ButtonGroup, Snackbar, Alert, Rating } from "@mui/material";
 import { useDispatch } from "react-redux";
 import { addCart } from "../../redux/actions";
 import FavoriteButton from "./FavoriteButton";
+import ProductCard from "./ProductCard";
 
 const Product = () => {
   const { id } = useParams();
@@ -20,6 +21,7 @@ const Product = () => {
   const [message, setMessage] = useState("");
 
   const [activeImage, setActiveImage] = useState(null);
+  const [related, setRelated] = useState([]);
 
   const images = product?.images || [];
   const reviews = product?.reviews || [];
@@ -38,11 +40,26 @@ const Product = () => {
       setLoading(true);
       setProduct(null);
       setActiveImage(null);
+      setRelated([]);
       try {
         const res = await fetch(`https://dummyjson.com/products/${id}`);
         if (!res.ok) throw new Error(`Product ${id}: HTTP ${res.status}`);
         const data = await res.json();
         setProduct(data);
+        document.title = `${data.title} — FastExpress`;
+
+        // Other products from the same category; the page works without them
+        try {
+          const relRes = await fetch(
+            `https://dummyjson.com/products/category/${data.category}?limit=5&select=id,title,price,thumbnail,rating`
+          );
+          const relJson = await relRes.json();
+          setRelated(
+            (relJson.products || []).filter((x) => x.id !== data.id).slice(0, 4)
+          );
+        } catch (e) {
+          console.log(e);
+        }
       } catch (e) {
         console.log(e);
         setAlertType("error");
@@ -57,7 +74,10 @@ const Product = () => {
 
   return (
     <div className={styles.container}>
-      <Link to={"/product"} className={styles.linkProduct}>
+      <Link
+        to={product ? `/product?category=${product.category}` : "/product"}
+        className={styles.linkProduct}
+      >
         <svg
           aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
@@ -200,6 +220,17 @@ const Product = () => {
               <p>{review.comment}</p>
             </div>
           ))}
+        </div>
+      )}
+
+      {!loading && product && related.length > 0 && (
+        <div className={styles.related}>
+          <h3>You may also like</h3>
+          <div className={styles.products}>
+            {related.map((item) => (
+              <ProductCard key={item.id} product={item} />
+            ))}
+          </div>
         </div>
       )}
 

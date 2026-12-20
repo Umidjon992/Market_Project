@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import { CircularProgress } from "@mui/material";
-import { ToTop } from "./ui";
+import { RouteEffects, ToTop } from "./ui";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/footer";
 import Home from "./components/Home/Home";
@@ -35,6 +35,7 @@ const PageLoader = () => (
 const App = () => {
   return (
     <div>
+      <RouteEffects />
       <Header />
       <Suspense fallback={<PageLoader />}>
         <Routes>

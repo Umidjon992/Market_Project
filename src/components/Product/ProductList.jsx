@@ -10,6 +10,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import React, { useEffect, useState } from "react";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import { useSearchParams } from "react-router-dom";
 import ProductCard from "./ProductCard";
 import styles from "./Product.module.css";
 
@@ -39,10 +40,24 @@ const PAGE_SIZE = 20;
 const ProductList = () => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState("All");
   const [visible, setVisible] = useState(PAGE_SIZE);
-  const [sort, setSort] = useState("default");
+
+  // Search, category and sorting are kept in the address bar, so they
+  // survive a reload and coming back from a product page
+  const [params, setParams] = useSearchParams();
+  const searchQuery = params.get("q") || "";
+  const activeCategory = params.get("category") || "All";
+  const sort = SORTS.some((s) => s.value === params.get("sort"))
+    ? params.get("sort")
+    : "default";
+
+  const updateParam = (key, value, emptyValue) => {
+    const next = new URLSearchParams(params);
+    if (!value || value === emptyValue) next.delete(key);
+    else next.set(key, value);
+    setParams(next, { replace: true });
+    setVisible(PAGE_SIZE);
+  };
 
   useEffect(() => {
     const getProducts = async () => {
@@ -79,15 +94,9 @@ const ProductList = () => {
     sort
   );
 
-  const handleCategory = (value) => {
-    setActiveCategory(value);
-    setVisible(PAGE_SIZE);
-  };
+  const handleCategory = (value) => updateParam("category", value, "All");
 
-  const handleSearch = (e) => {
-    setSearchQuery(e.target.value);
-    setVisible(PAGE_SIZE);
-  };
+  const handleSearch = (e) => updateParam("q", e.target.value, "");
 
   return (
     <div className={styles.container}>
@@ -117,10 +126,7 @@ const ProductList = () => {
         size="small"
         label="Sort by"
         value={sort}
-        onChange={(e) => {
-          setSort(e.target.value);
-          setVisible(PAGE_SIZE);
-        }}
+        onChange={(e) => updateParam("sort", e.target.value, "default")}
         sx={{ minWidth: 200 }}
       >
         {SORTS.map((s) => (
