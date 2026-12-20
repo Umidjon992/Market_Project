@@ -25,6 +25,13 @@ export const logoutUser = () => {
   };
 };
 
+export const addOrder = (order) => {
+  return {
+    type: "ADD_ORDER",
+    payload: order,
+  };
+};
+
 export const clearCart = () => {
   return {
     type: "CLEAR_CART",

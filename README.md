@@ -13,10 +13,11 @@
 ## ✨ Features
 
 * **🛍️ Catalogue:** all products from the API, shown 20 at a time with a "Show more" button.
-* **🔎 Search and categories:** filter products by title and by category.
-* **📄 Product page:** details for each product with "Add to Cart".
+* **🔎 Search, categories and sorting:** filter products by title and category, sort by price or rating.
+* **📄 Product page:** image gallery, rating, stock, delivery info and reviews, with "Add to Cart".
 * **🛒 Cart and checkout:** change quantities, keep the cart after a page reload, fill in delivery details and get an order confirmation.
 * **👤 Login and Register:** forms with validation, using the DummyJSON demo auth.
+* **🧾 Profile:** account details and the history of orders placed in this browser.
 * **📱 Responsive header:** burger menu on small screens.
 
 ### Demo limitations

@@ -72,9 +72,8 @@ const Header = () => {
       <div className="btns">
         <ButtonGroup variant="contained" aria-label="Basic button group">
           <Button
-            {...(user
-              ? { sx: { pointerEvents: "none" } }
-              : { component: Link, to: "/login" })}
+            component={Link}
+            to={user ? "/profile" : "/login"}
             startIcon={
               <svg
                 className="w-6 h-6"

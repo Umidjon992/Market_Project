@@ -11,7 +11,7 @@ import {
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import { Link, Navigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { clearCart } from "../../redux/actions";
+import { addOrder, clearCart } from "../../redux/actions";
 import styles from "./Checkout.module.css";
 
 const PAYMENTS = [
@@ -62,15 +62,25 @@ const Checkout = () => {
     if (Object.keys(found).length > 0) return;
 
     // Demo store: there is no backend, so the order only lives on this screen
-    setOrder({
+    const newOrder = {
       number: `FE-${Date.now().toString().slice(-6)}`,
-      items: cart,
+      date: new Date().toISOString(),
+      username: user ? user.username : null,
+      items: cart.map(({ id, title, price, qty, thumbnail }) => ({
+        id,
+        title,
+        price,
+        qty,
+        thumbnail,
+      })),
       total: getTotal(cart),
       name: form.name.trim(),
       city: form.city.trim(),
       address: form.address.trim(),
       payment: PAYMENTS.find((p) => p.value === form.payment).label,
-    });
+    };
+    setOrder(newOrder);
+    dispatch(addOrder(newOrder));
     dispatch(clearCart());
     window.scrollTo({ top: 0 });
   };
@@ -107,6 +117,11 @@ const Checkout = () => {
           <Button component={Link} to="/product" variant="contained">
             Continue shopping
           </Button>
+          {user && (
+            <Button component={Link} to="/profile" sx={{ ml: 1 }}>
+              My orders
+            </Button>
+          )}
         </div>
       </div>
     );

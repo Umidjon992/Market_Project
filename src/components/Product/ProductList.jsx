@@ -1,4 +1,12 @@
-import { Button, TextField, InputAdornment, Chip, Stack } from "@mui/material";
+import {
+  Button,
+  TextField,
+  InputAdornment,
+  Chip,
+  Stack,
+  MenuItem,
+  Rating,
+} from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import React, { useEffect, useState } from "react";
 import Skeleton from "react-loading-skeleton";
@@ -16,6 +24,20 @@ const CATEGORIES = [
   { label: "Home Decoration", value: "home-decoration" },
 ];
 
+const SORTS = [
+  { label: "Default order", value: "default" },
+  { label: "Price: low to high", value: "price-asc" },
+  { label: "Price: high to low", value: "price-desc" },
+  { label: "Top rated", value: "rating" },
+];
+
+const sortProducts = (list, sort) => {
+  if (sort === "price-asc") return [...list].sort((a, b) => a.price - b.price);
+  if (sort === "price-desc") return [...list].sort((a, b) => b.price - a.price);
+  if (sort === "rating") return [...list].sort((a, b) => b.rating - a.rating);
+  return list;
+};
+
 const PAGE_SIZE = 20;
 
 const ProductList = () => {
@@ -24,13 +46,14 @@ const ProductList = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const [visible, setVisible] = useState(PAGE_SIZE);
+  const [sort, setSort] = useState("default");
 
   useEffect(() => {
     const getProducts = async () => {
       try {
         // limit=0 returns the whole catalogue, so every category has products
         const res = await fetch(
-          "https://dummyjson.com/products?limit=0&select=id,title,price,thumbnail,category"
+          "https://dummyjson.com/products?limit=0&select=id,title,price,thumbnail,category,rating"
         );
         const json = await res.json();
         setData(json.products || []);
@@ -44,10 +67,13 @@ const ProductList = () => {
   }, []);
 
   const query = searchQuery.trim().toLowerCase();
-  const filter = data.filter(
-    (x) =>
-      (activeCategory === "All" || x.category === activeCategory) &&
-      (!query || x.title.toLowerCase().includes(query))
+  const filter = sortProducts(
+    data.filter(
+      (x) =>
+        (activeCategory === "All" || x.category === activeCategory) &&
+        (!query || x.title.toLowerCase().includes(query))
+    ),
+    sort
   );
 
   const handleCategory = (value) => {
@@ -64,7 +90,8 @@ const ProductList = () => {
     <div className={styles.container}>
       <h1>Latest Products</h1>
 
-      {/* MUI Search */}
+      {/* Search + sorting */}
+      <Stack direction={{ xs: "column", sm: "row" }} gap={2} sx={{ mb: 2 }}>
       <TextField
         fullWidth
         size="small"
@@ -72,7 +99,6 @@ const ProductList = () => {
         placeholder="Search products..."
         value={searchQuery}
         onChange={handleSearch}
-        sx={{ mb: 2 }}
         slotProps={{
           input: {
             startAdornment: (
@@ -83,6 +109,24 @@ const ProductList = () => {
           },
         }}
       />
+      <TextField
+        select
+        size="small"
+        label="Sort by"
+        value={sort}
+        onChange={(e) => {
+          setSort(e.target.value);
+          setVisible(PAGE_SIZE);
+        }}
+        sx={{ minWidth: 200 }}
+      >
+        {SORTS.map((s) => (
+          <MenuItem key={s.value} value={s.value}>
+            {s.label}
+          </MenuItem>
+        ))}
+      </TextField>
+      </Stack>
 
       {/* Pill-style kategoriyalar */}
       <Stack direction="row" flexWrap="wrap" gap={1} sx={{ mb: 3 }}>
@@ -131,7 +175,17 @@ const ProductList = () => {
                   : product.title}
               </h3>
 
-              <p>${product.price}</p>
+              <div className={styles.cardRating}>
+                <Rating
+                  value={product.rating}
+                  precision={0.1}
+                  size="small"
+                  readOnly
+                />
+                <span>{product.rating.toFixed(1)}</span>
+              </div>
+
+              <p className={styles.cardPrice}>${product.price}</p>
 
               <Link
                 to={`/product/${product.id}`}

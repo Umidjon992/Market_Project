@@ -15,6 +15,7 @@ const About = lazy(() => import("./components/About/About"));
 const Contact = lazy(() => import("./components/Contact/Contact"));
 const Login = lazy(() => import("./components/Auth/Login"));
 const Register = lazy(() => import("./components/Auth/Register"));
+const Profile = lazy(() => import("./components/Profile/Profile"));
 const Error = lazy(() => import("./components/Error/Error"));
 
 const PageLoader = () => (
@@ -45,6 +46,7 @@ const App = () => {
           <Route path="/about" element={<About />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/profile" element={<Profile />} />
           <Route path="*" element={<Error />} />
         </Routes>
       </Suspense>

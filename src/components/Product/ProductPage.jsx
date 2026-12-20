@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import styles from "./Product.module.css";
-import { Button, ButtonGroup, Snackbar, Alert } from "@mui/material";
+import { Button, ButtonGroup, Snackbar, Alert, Rating } from "@mui/material";
 import { useDispatch } from "react-redux";
 import { addCart } from "../../redux/actions";
 
@@ -18,6 +18,11 @@ const Product = () => {
   const [alertType, setAlertType] = useState("success");
   const [message, setMessage] = useState("");
 
+  const [activeImage, setActiveImage] = useState(null);
+
+  const images = product?.images || [];
+  const reviews = product?.reviews || [];
+
   const handleClose = () => setOpen(false);
 
   const addProduct = () => {
@@ -31,6 +36,7 @@ const Product = () => {
     const getProduct = async () => {
       setLoading(true);
       setProduct(null);
+      setActiveImage(null);
       try {
         const res = await fetch(`https://dummyjson.com/products/${id}`);
         if (!res.ok) throw new Error(`Product ${id}: HTTP ${res.status}`);
@@ -97,16 +103,69 @@ const Product = () => {
           <div>
             <img
               className={styles.detailsLeftImg}
-              src={product.thumbnail}
+              src={activeImage || product.thumbnail}
               alt={product.title}
             />
+
+            {images.length > 1 && (
+              <div className={styles.thumbs}>
+                {images.map((src, i) => (
+                  <button
+                    key={src}
+                    type="button"
+                    aria-label={`Show image ${i + 1}`}
+                    className={
+                      src === (activeImage || images[0])
+                        ? `${styles.thumb} ${styles.thumbActive}`
+                        : styles.thumb
+                    }
+                    onClick={() => setActiveImage(src)}
+                  >
+                    <img src={src} alt="" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className={styles.detailsRight}>
+            {product.brand && <p className={styles.brand}>{product.brand}</p>}
             <h2>{product.title}</h2>
+
+            {typeof product.rating === "number" && (
+              <div className={styles.ratingRow}>
+                <Rating value={product.rating} precision={0.1} readOnly />
+                <span>
+                  {product.rating.toFixed(1)} · {reviews.length} reviews
+                </span>
+              </div>
+            )}
+
             <h3 className={styles.price}>${product.price}</h3>
             <p className={styles.category}>Category: {product.category}</p>
+            {product.availabilityStatus && (
+              <p
+                className={
+                  product.stock > 0 ? styles.inStock : styles.outOfStock
+                }
+              >
+                {product.availabilityStatus}
+                {product.stock > 0 && ` · ${product.stock} left`}
+              </p>
+            )}
             <p className={styles.description}>{product.description}</p>
+
+            <ul className={styles.facts}>
+              {[
+                product.shippingInformation,
+                product.warrantyInformation,
+                product.returnPolicy,
+              ]
+                .filter(Boolean)
+                .map((fact) => (
+                  <li key={fact}>{fact}</li>
+                ))}
+            </ul>
 
             <ButtonGroup variant="outlined" sx={{ mt: "20px" }}>
               <Button onClick={addProduct} className={styles.addCartBtn}>
@@ -122,6 +181,21 @@ const Product = () => {
               </Button>
             </ButtonGroup>
           </div>
+        </div>
+      )}
+
+      {!loading && product && reviews.length > 0 && (
+        <div className={styles.reviews}>
+          <h3>Reviews</h3>
+          {reviews.map((review, i) => (
+            <div className={styles.review} key={i}>
+              <div className={styles.reviewHead}>
+                <b>{review.reviewerName}</b>
+                <Rating value={review.rating} size="small" readOnly />
+              </div>
+              <p>{review.comment}</p>
+            </div>
+          ))}
         </div>
       )}
 
