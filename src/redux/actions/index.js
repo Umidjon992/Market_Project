@@ -32,6 +32,13 @@ export const addOrder = (order) => {
   };
 };
 
+export const toggleFavorite = (product) => {
+  return {
+    type: "TOGGLE_FAVORITE",
+    payload: product,
+  };
+};
+
 export const clearCart = () => {
   return {
     type: "CLEAR_CART",

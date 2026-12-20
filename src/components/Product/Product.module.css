@@ -270,3 +270,43 @@
     text-align: center;
   }
 }
+
+/* Category pills in one scrollable row */
+.categories {
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+}
+
+.categories > * {
+  flex-shrink: 0;
+}
+
+/* Heart button on a product card */
+.productCard {
+  position: relative;
+}
+
+.productCard .cardFavorite {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  z-index: 1;
+}
+
+.productCard .cardFavorite:hover {
+  background: #fff;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .titleRow {
+    justify-content: center;
+  }
+}

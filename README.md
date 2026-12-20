@@ -17,6 +17,7 @@
 * **📄 Product page:** image gallery, rating, stock, delivery info and reviews, with "Add to Cart".
 * **🛒 Cart and checkout:** change quantities, keep the cart after a page reload, fill in delivery details and get an order confirmation.
 * **👤 Login and Register:** forms with validation, using the DummyJSON demo auth.
+* **❤️ Favorites:** save products with the heart button and find them on the Favorites page.
 * **🧾 Profile:** account details and the history of orders placed in this browser.
 * **📱 Responsive header:** burger menu on small screens.
 

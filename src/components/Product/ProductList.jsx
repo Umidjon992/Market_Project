@@ -5,24 +5,20 @@ import {
   Chip,
   Stack,
   MenuItem,
-  Rating,
 } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import React, { useEffect, useState } from "react";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import { Link } from "react-router-dom";
+import ProductCard from "./ProductCard";
 import styles from "./Product.module.css";
 
-const CATEGORIES = [
-  { label: "All", value: "All" },
-  { label: "Smartphones", value: "smartphones" },
-  { label: "Laptops", value: "laptops" },
-  { label: "Fragrances", value: "fragrances" },
-  { label: "Skincare", value: "skin-care" },
-  { label: "Groceries", value: "groceries" },
-  { label: "Home Decoration", value: "home-decoration" },
-];
+// "home-decoration" -> "Home Decoration"
+const categoryLabel = (value) =>
+  value
+    .split("-")
+    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .join(" ");
 
 const SORTS = [
   { label: "Default order", value: "default" },
@@ -65,6 +61,13 @@ const ProductList = () => {
     };
     getProducts();
   }, []);
+
+  const categories = [
+    { label: "All", value: "All" },
+    ...[...new Set(data.map((x) => x.category))]
+      .sort()
+      .map((value) => ({ label: categoryLabel(value), value })),
+  ];
 
   const query = searchQuery.trim().toLowerCase();
   const filter = sortProducts(
@@ -128,9 +131,14 @@ const ProductList = () => {
       </TextField>
       </Stack>
 
-      {/* Pill-style kategoriyalar */}
-      <Stack direction="row" flexWrap="wrap" gap={1} sx={{ mb: 3 }}>
-        {CATEGORIES.map((cat) => (
+      {/* Category pills: one scrollable row, built from the loaded products */}
+      <Stack
+        direction="row"
+        gap={1}
+        className={styles.categories}
+        sx={{ mb: 3 }}
+      >
+        {categories.map((cat) => (
           <Chip
             key={cat.value}
             label={cat.label}
@@ -160,43 +168,11 @@ const ProductList = () => {
         ) : filter.length === 0 ? (
           <p className={styles.notFound}>Product not found</p>
         ) : (
-          filter.slice(0, visible).map((product) => (
-            <div key={product.id} className={styles.productCard}>
-              <img
-                className={styles.productCardImg}
-                src={product.thumbnail}
-                alt={product.title}
-                loading="lazy"
-              />
-
-              <h3>
-                {product.title.length > 40
-                  ? `${product.title.slice(0, 40)}...`
-                  : product.title}
-              </h3>
-
-              <div className={styles.cardRating}>
-                <Rating
-                  value={product.rating}
-                  precision={0.1}
-                  size="small"
-                  readOnly
-                />
-                <span>{product.rating.toFixed(1)}</span>
-              </div>
-
-              <p className={styles.cardPrice}>${product.price}</p>
-
-              <Link
-                to={`/product/${product.id}`}
-                style={{ textDecoration: "none" }}
-              >
-                <Button variant="contained" size="small" fullWidth>
-                  Buy now
-                </Button>
-              </Link>
-            </div>
-          ))
+          filter
+            .slice(0, visible)
+            .map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))
         )}
       </div>
 

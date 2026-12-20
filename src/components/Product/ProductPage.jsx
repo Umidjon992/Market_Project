@@ -6,6 +6,7 @@ import styles from "./Product.module.css";
 import { Button, ButtonGroup, Snackbar, Alert, Rating } from "@mui/material";
 import { useDispatch } from "react-redux";
 import { addCart } from "../../redux/actions";
+import FavoriteButton from "./FavoriteButton";
 
 const Product = () => {
   const { id } = useParams();
@@ -130,7 +131,10 @@ const Product = () => {
 
           <div className={styles.detailsRight}>
             {product.brand && <p className={styles.brand}>{product.brand}</p>}
-            <h2>{product.title}</h2>
+            <div className={styles.titleRow}>
+              <h2>{product.title}</h2>
+              <FavoriteButton product={product} />
+            </div>
 
             {typeof product.rating === "number" && (
               <div className={styles.ratingRow}>
