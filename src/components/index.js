@@ -9,3 +9,4 @@ export { default as Contact } from "./Contact/Contact";
 export { default as About } from "./About/About";
 export { default as Login } from "./Auth/Login";
 export { default as Register } from "./Auth/Register";
+export { default as Checkout } from "./Checkout/Checkout";

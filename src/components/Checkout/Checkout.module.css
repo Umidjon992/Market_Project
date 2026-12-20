@@ -1,0 +1,119 @@
+.wrapper {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 90px 0 40px;
+  min-height: 78.7vh;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0d1b3e;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+  color: #0d1b3e;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eef1f6;
+  font-size: 0.95rem;
+}
+
+.item span:last-child {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.note {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: #546e7a;
+}
+
+/* Success screen */
+.success {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.successIcon {
+  font-size: 64px;
+  color: #2e7d32;
+}
+
+.orderNumber {
+  margin: 10px 0 18px;
+  color: #546e7a;
+}
+
+.orderNumber b {
+  color: #0d1b3e;
+}
+
+.address {
+  margin: 14px 0 20px;
+  color: #546e7a;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}

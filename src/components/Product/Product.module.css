@@ -119,3 +119,37 @@
     height: auto;
   }
 }
+
+@media (max-width: 600px) {
+  /* Two cards per row on phones */
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .productCard {
+    padding: 10px;
+  }
+
+  .productCard h3 {
+    font-size: 15px;
+  }
+
+  .productCardImg {
+    height: 130px;
+  }
+
+  .productDetails {
+    margin-top: 10px;
+    gap: 15px;
+  }
+
+  .detailsLeftImg {
+    max-width: 280px;
+  }
+
+  .linkProduct {
+    margin: 10px 0;
+    padding: 0;
+  }
+}

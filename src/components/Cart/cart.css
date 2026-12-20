@@ -102,3 +102,56 @@
   font-size: 20px;
   color: #555;
 }
+
+/* MOBILE: stack the items and the summary */
+@media (max-width: 768px) {
+  .cart-wrapper {
+    flex-direction: column;
+    height: auto;
+    min-height: 78.7vh;
+    gap: 15px;
+    padding-bottom: 30px;
+  }
+
+  .cart-left,
+  .cart-right {
+    width: 100%;
+  }
+
+  .cart-left {
+    overflow-y: visible;
+    padding-right: 0;
+    max-height: none;
+  }
+
+  .cart-right {
+    position: static;
+  }
+
+  .cart-item {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .cart-img {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+  }
+
+  .cart-info h3 {
+    font-size: 16px;
+  }
+
+  .cart-empty {
+    padding: 100px 20px 0;
+  }
+
+  .empty-title {
+    font-size: 40px;
+  }
+
+  .empty-text {
+    font-size: 17px;
+  }
+}

@@ -1,35 +1,14 @@
 import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { deleteCart, addCart } from "../../redux/actions";
+import { deleteCart, addCart, clearCart } from "../../redux/actions";
 import "./cart.css";
-import {
-  Button,
-  ButtonGroup,
-  Modal,
-  Box,
-  Typography,
-  Snackbar,
-  Alert,
-} from "@mui/material";
+import { Button, ButtonGroup, Snackbar, Alert } from "@mui/material";
 import { Link } from "react-router-dom";
-
-const style = {
-  position: "absolute",
-  top: "50%",
-  left: "50%",
-  transform: "translate(-50%, -50%)",
-  width: 350,
-  bgcolor: "background.paper",
-  borderRadius: "12px",
-  boxShadow: 24,
-  p: 4,
-};
 
 const Cart = () => {
   const cart = useSelector((state) => state.cart);
   const dispatch = useDispatch();
 
-  const [modalOpen, setModalOpen] = useState(false);
   const [toast, setToast] = useState({
     open: false,
     message: "",
@@ -57,16 +36,8 @@ const Cart = () => {
   };
 
   const handleClearAll = () => {
-    dispatch({ type: "CLEAR_CART" });
+    dispatch(clearCart());
     showToast("Cart cleared!", "error");
-  };
-
-  const handleCheckout = () => {
-    if (cart.length === 0) return;
-    const productNames = cart.map((item) => item.title).join(", ");
-    showToast(`Order placed: ${productNames}`, "info");
-    dispatch({ type: "CLEAR_CART" });
-    setModalOpen(false);
   };
 
   return (
@@ -120,7 +91,7 @@ const Cart = () => {
             </div>
 
             <ButtonGroup sx={{ mt: 2 }}>
-              <Button variant="contained" onClick={() => setModalOpen(true)}>
+              <Button variant="contained" component={Link} to="/checkout">
                 Checkout
               </Button>
               <Button color="error" onClick={handleClearAll}>
@@ -128,31 +99,6 @@ const Cart = () => {
               </Button>
             </ButtonGroup>
           </div>
-          <Modal open={modalOpen} onClose={() => setModalOpen(false)}>
-            <Box sx={style}>
-              <Typography variant="h6" gutterBottom>
-                Order Confirmation
-              </Typography>
-
-              {cart.map((item) => (
-                <Typography key={item.id}>
-                  {item.title} - {item.qty} x ${item.price}
-                </Typography>
-              ))}
-
-              <Typography sx={{ fontWeight: "bold", mt: 2 }}>
-                Total: ${totalPrice}
-              </Typography>
-
-              <Button
-                variant="contained"
-                sx={{ mt: 2 }}
-                onClick={handleCheckout}
-              >
-                Confirm
-              </Button>
-            </Box>
-          </Modal>
         </div>
       )}
 

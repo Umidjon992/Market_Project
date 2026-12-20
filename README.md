@@ -15,14 +15,14 @@
 * **🛍️ Catalogue:** all products from the API, shown 20 at a time with a "Show more" button.
 * **🔎 Search and categories:** filter products by title and by category.
 * **📄 Product page:** details for each product with "Add to Cart".
-* **🛒 Cart:** change quantities, see the total, and keep the cart after a page reload.
+* **🛒 Cart and checkout:** change quantities, keep the cart after a page reload, fill in delivery details and get an order confirmation.
 * **👤 Login and Register:** forms with validation, using the DummyJSON demo auth.
 * **📱 Responsive header:** burger menu on small screens.
 
 ### Demo limitations
 
 * Registration is not saved on a server, so a registered user cannot log in again later.
-* Checkout only clears the cart; no order is sent anywhere.
+* Checkout shows a confirmation screen, but no order is sent anywhere.
 * The contact form does not send messages.
 
 ---

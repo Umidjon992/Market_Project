@@ -35,3 +35,10 @@
 .link_foot:hover::after {
   width: 100%;
 }
+
+@media (max-width: 480px) {
+  .nav_foot {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+}

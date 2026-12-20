@@ -68,3 +68,14 @@
     opacity: 1;
   }
 }
+
+@media (max-width: 600px) {
+  .error-title {
+    font-size: 96px;
+  }
+
+  .error-text {
+    font-size: 20px;
+    margin-top: 0;
+  }
+}
