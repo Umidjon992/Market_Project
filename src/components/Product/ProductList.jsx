@@ -2,7 +2,6 @@ import {
   Button,
   TextField,
   InputAdornment,
-  Chip,
   Stack,
   MenuItem,
 } from "@mui/material";
@@ -10,8 +9,10 @@ import SearchIcon from "@mui/icons-material/Search";
 import React, { useEffect, useState } from "react";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import ProductCard from "./ProductCard";
+import CategoryRow from "./CategoryRow";
+import useProducts from "../../hooks/useProducts";
 import styles from "./Product.module.css";
 
 // "home-decoration" -> "Home Decoration"
@@ -37,10 +38,29 @@ const sortProducts = (list, sort) => {
 
 const PAGE_SIZE = 20;
 
+// "Show more" progress per history entry, so Back returns to the same list
+const visibleKey = (key) => `catalogue-visible:${key}`;
+
+const readVisible = (key) => {
+  try {
+    return Number(sessionStorage.getItem(visibleKey(key))) || PAGE_SIZE;
+  } catch {
+    return PAGE_SIZE;
+  }
+};
+
 const ProductList = () => {
-  const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [visible, setVisible] = useState(PAGE_SIZE);
+  const { data, loading } = useProducts();
+  const { key } = useLocation();
+  const [visible, setVisible] = useState(() => readVisible(key));
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(visibleKey(key), String(visible));
+    } catch {
+      // storage may be unavailable
+    }
+  }, [key, visible]);
 
   // Search, category and sorting are kept in the address bar, so they
   // survive a reload and coming back from a product page
@@ -58,24 +78,6 @@ const ProductList = () => {
     setParams(next, { replace: true });
     setVisible(PAGE_SIZE);
   };
-
-  useEffect(() => {
-    const getProducts = async () => {
-      try {
-        // limit=0 returns the whole catalogue, so every category has products
-        const res = await fetch(
-          "https://dummyjson.com/products?limit=0&select=id,title,price,thumbnail,category,rating"
-        );
-        const json = await res.json();
-        setData(json.products || []);
-      } catch (error) {
-        console.log(error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    getProducts();
-  }, []);
 
   const categories = [
     { label: "All", value: "All" },
@@ -137,27 +139,12 @@ const ProductList = () => {
       </TextField>
       </Stack>
 
-      {/* Category pills: one scrollable row, built from the loaded products */}
-      <Stack
-        direction="row"
-        gap={1}
-        className={styles.categories}
-        sx={{ mb: 3 }}
-      >
-        {categories.map((cat) => (
-          <Chip
-            key={cat.value}
-            label={cat.label}
-            onClick={() => handleCategory(cat.value)}
-            variant={activeCategory === cat.value ? "filled" : "outlined"}
-            color={activeCategory === cat.value ? "primary" : "default"}
-            sx={{
-              borderRadius: "999px",
-              fontWeight: activeCategory === cat.value ? 600 : 400,
-            }}
-          />
-        ))}
-      </Stack>
+      {/* Category pills, built from the loaded products */}
+      <CategoryRow
+        categories={categories}
+        active={activeCategory}
+        onSelect={handleCategory}
+      />
 
       <div className={styles.products}>
         {loading ? (

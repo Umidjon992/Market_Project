@@ -12,9 +12,10 @@
 
 ## ✨ Features
 
+* **🏠 Home page:** popular categories and the top rated products.
 * **🛍️ Catalogue:** all products from the API, shown 20 at a time with a "Show more" button.
 * **🔎 Search, categories and sorting:** filter products by title and category, sort by price or rating; the filters are kept in the page address.
-* **📄 Product page:** image gallery, rating, stock, delivery info, reviews and similar products, with "Add to Cart".
+* **📄 Product page:** image gallery, rating, stock, delivery info, reviews and similar products; choose a quantity and "Add to Cart".
 * **🛒 Cart and checkout:** change quantities, keep the cart after a page reload, fill in delivery details and get an order confirmation.
 * **👤 Login and Register:** forms with validation, using the DummyJSON demo auth.
 * **❤️ Favorites:** save products with the heart button and find them on the Favorites page.
@@ -65,16 +66,23 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 To log in, use the DummyJSON demo account shown on the Login page.
 
+Run the tests (cart, favorites and orders logic):
+
+```bash
+npm test
+```
+
 ---
 
 ## 📁 Project Structure
 
 ```
 src/
-  components/   pages and layout (Home, Product, Cart, Auth, About, Contact, Header, Footer)
-  redux/        actions and reducers (cart, auth)
+  components/   pages and layout (Home, Product, Cart, Checkout, Favorites, Profile, Auth, About, Contact, Header, Footer)
+  hooks/        shared hooks (product catalogue loader)
+  redux/        actions, reducers (cart, auth, orders, favorites) and their tests
   store/        Redux store
-  ui/           small shared UI (scroll-to-top button)
+  ui/           small shared UI (scroll-to-top button, page titles and scroll reset)
 ```
 
 ---

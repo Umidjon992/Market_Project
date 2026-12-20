@@ -16,13 +16,14 @@ export const cartReducer = (state = initialState, action) => {
 
   switch (action.type) {
     case "ADDITEM": {
+      const amount = action.qty > 0 ? action.qty : 1;
       const exist = state.find((x) => x.id === product.id);
       if (exist) {
         return state.map((x) =>
-          x.id === product.id ? { ...x, qty: x.qty + 1 } : x
+          x.id === product.id ? { ...x, qty: x.qty + amount } : x
         );
       }
-      return [...state, { ...product, qty: 1 }];
+      return [...state, { ...product, qty: amount }];
     }
 
     case "DELETEITEM": {

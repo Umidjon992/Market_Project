@@ -4,21 +4,26 @@ import FavoriteButton from "./FavoriteButton";
 import styles from "./Product.module.css";
 
 const ProductCard = ({ product }) => {
+  const url = `/product/${product.id}`;
+
   return (
     <div className={styles.productCard}>
       <FavoriteButton product={product} className={styles.cardFavorite} />
 
-      <img
-        className={styles.productCardImg}
-        src={product.thumbnail}
-        alt={product.title}
-        loading="lazy"
-      />
+      {/* The picture and the title both open the product */}
+      <Link to={url} className={styles.cardImageLink} tabIndex={-1}>
+        <img
+          className={styles.productCardImg}
+          src={product.thumbnail}
+          alt=""
+          loading="lazy"
+        />
+      </Link>
 
-      <h3>
-        {product.title.length > 40
-          ? `${product.title.slice(0, 40)}...`
-          : product.title}
+      <h3 className={styles.cardTitle}>
+        <Link to={url} title={product.title}>
+          {product.title}
+        </Link>
       </h3>
 
       {typeof product.rating === "number" && (
@@ -37,10 +42,11 @@ const ProductCard = ({ product }) => {
 
       <Button
         component={Link}
-        to={`/product/${product.id}`}
+        to={url}
         variant="contained"
         size="small"
         fullWidth
+        className={styles.cardButton}
       >
         Buy now
       </Button>

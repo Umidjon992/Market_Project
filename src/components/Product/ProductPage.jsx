@@ -22,16 +22,22 @@ const Product = () => {
 
   const [activeImage, setActiveImage] = useState(null);
   const [related, setRelated] = useState([]);
+  const [qty, setQty] = useState(1);
 
   const images = product?.images || [];
   const reviews = product?.reviews || [];
+  const maxQty = product?.stock > 0 ? product.stock : 1;
 
   const handleClose = () => setOpen(false);
 
   const addProduct = () => {
-    dispatch(addCart(product));
+    dispatch(addCart(product, qty));
     setAlertType("success");
-    setMessage(`"${product.title}" added to cart`);
+    setMessage(
+      qty > 1
+        ? `${qty} × "${product.title}" added to cart`
+        : `"${product.title}" added to cart`
+    );
     setOpen(true);
   };
 
@@ -41,6 +47,7 @@ const Product = () => {
       setProduct(null);
       setActiveImage(null);
       setRelated([]);
+      setQty(1);
       try {
         const res = await fetch(`https://dummyjson.com/products/${id}`);
         if (!res.ok) throw new Error(`Product ${id}: HTTP ${res.status}`);
@@ -191,8 +198,35 @@ const Product = () => {
                 ))}
             </ul>
 
-            <ButtonGroup variant="outlined" sx={{ mt: "20px" }}>
-              <Button onClick={addProduct} className={styles.addCartBtn}>
+            <div className={styles.qtyRow}>
+              <span>Quantity</span>
+              <ButtonGroup size="small">
+                <Button
+                  aria-label="Decrease quantity"
+                  disabled={qty <= 1}
+                  onClick={() => setQty(qty - 1)}
+                >
+                  -
+                </Button>
+                <Button disableRipple sx={{ pointerEvents: "none" }}>
+                  {qty}
+                </Button>
+                <Button
+                  aria-label="Increase quantity"
+                  disabled={qty >= maxQty}
+                  onClick={() => setQty(qty + 1)}
+                >
+                  +
+                </Button>
+              </ButtonGroup>
+            </div>
+
+            <ButtonGroup variant="outlined" sx={{ mt: "14px" }}>
+              <Button
+                onClick={addProduct}
+                className={styles.addCartBtn}
+                disabled={product.stock === 0}
+              >
                 Add to Cart
               </Button>
 

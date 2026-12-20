@@ -12,24 +12,69 @@
   margin-top: 20px;
 }
 
+/* Every card in a row is the same height and the button sits at the bottom */
 .productCard {
-  padding: 15px;
-  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+  border: 1px solid #eef0f4;
+  border-radius: 14px;
   background: #fff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
   text-align: center;
-  color: black !important;
-  transition: 0.3s;
+  color: #111;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .productCard:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(13, 27, 62, 0.14);
+}
+
+.cardImageLink {
+  display: block;
+  border-radius: 10px;
+  background: #f5f7fb;
+  overflow: hidden;
 }
 
 .productCardImg {
+  display: block;
   height: 180px;
   object-fit: contain;
   width: 100%;
+  transition: transform 0.3s ease;
+}
+
+.productCard:hover .productCardImg {
+  transform: scale(1.05);
+}
+
+/* Always two lines tall, longer titles are cut with "…" */
+.cardTitle {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.3;
+  min-height: 2.6em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.cardTitle a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardTitle a:hover {
+  color: #1976d2;
+}
+
+.productCard .cardButton {
+  margin-top: auto;
 }
 
 .filterButtons {
@@ -131,8 +176,8 @@
     padding: 10px;
   }
 
-  .productCard h3 {
-    font-size: 15px;
+  .cardTitle {
+    font-size: 14px;
   }
 
   .productCardImg {
@@ -166,8 +211,9 @@
 }
 
 .cardPrice {
+  font-size: 18px;
   font-weight: 700;
-  margin-bottom: 8px;
+  margin: 2px 0 12px;
 }
 
 /* Product page extras */
@@ -271,11 +317,65 @@
   }
 }
 
-/* Category pills in one scrollable row */
+/* Category pills: one row that scrolls sideways, with arrows instead of
+   a scrollbar */
+.categoryRow {
+  position: relative;
+  margin-bottom: 24px;
+}
+
 .categories {
+  display: flex;
+  gap: 8px;
   overflow-x: auto;
-  padding-bottom: 8px;
-  scrollbar-width: thin;
+  padding: 4px 0;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+.categories::-webkit-scrollbar {
+  display: none;
+}
+
+/* Soft edge on the side where more categories are hidden */
+.fadeLeft {
+  mask-image: linear-gradient(to right, transparent, #000 56px);
+}
+
+.fadeRight {
+  mask-image: linear-gradient(to left, transparent, #000 56px);
+}
+
+.fadeLeft.fadeRight {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 56px,
+    #000 calc(100% - 56px),
+    transparent
+  );
+}
+
+.categoryRow .categoryArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  background: #fff;
+  border: 1px solid #dfe3ea;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.categoryRow .categoryArrow:hover {
+  background: #f0f4ff;
+}
+
+.categoryArrowLeft {
+  left: -6px;
+}
+
+.categoryArrowRight {
+  right: -6px;
 }
 
 .categories > * {
@@ -317,4 +417,19 @@
 
 .related h3 {
   font-size: 20px;
+}
+
+.qtyRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #555;
+}
+
+@media (max-width: 768px) {
+  .qtyRow {
+    justify-content: center;
+  }
 }

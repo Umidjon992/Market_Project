@@ -1,7 +1,8 @@
-export const addCart = (product) => {
+export const addCart = (product, qty = 1) => {
   return {
     type: "ADDITEM",
     payload: product,
+    qty,
   };
 };
 

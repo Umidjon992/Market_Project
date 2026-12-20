@@ -9,3 +9,25 @@ body {
   background: #fff;
   color: #000;
 }
+
+/* Page area: tall enough to keep the footer below while a page loads,
+   and a short fade-in on every page change */
+.page {
+  min-height: 100vh;
+  animation: page-in 0.25s ease-out;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none;
+  }
+}
