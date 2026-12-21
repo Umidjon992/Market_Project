@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Button, ButtonGroup, Rating } from "@mui/material";
+import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
 import { addCart } from "@/store/actions";
 import { formatPrice } from "@/lib/cart";
 import { getDiscount, getMaxQty } from "@/lib/product";
@@ -119,14 +120,20 @@ const ProductInfo = ({ product, onAdded }) => {
         </p>
       )}
 
-      <ButtonGroup variant="outlined" sx={{ mt: "14px" }}>
-        <Button onClick={handleAdd} disabled={canAdd === 0}>
+      <div className={styles.actions}>
+        <Button
+          variant="contained"
+          size="large"
+          startIcon={<AddShoppingCartIcon />}
+          onClick={handleAdd}
+          disabled={canAdd === 0}
+        >
           {t("product.addToCart")}
         </Button>
-        <Button component={Link} to="/cart">
+        <Button variant="outlined" size="large" component={Link} to="/cart">
           {t("product.goToCart")}
         </Button>
-      </ButtonGroup>
+      </div>
     </div>
   );
 };

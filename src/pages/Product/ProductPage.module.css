@@ -5,35 +5,54 @@
   color: var(--text-muted);
 }
 
-/* Product detail page */
+/* Product detail page: the pictures on the left, the facts on the right */
 .productDetails {
-  display: flex;
-  gap: 30px;
-  margin-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  align-items: start;
+  gap: 48px;
+  margin-top: 24px;
 }
 
 .detailsLeftImg {
-  width: 350px;
-  height: 350px;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--bg-soft);
   object-fit: contain;
 }
 
 .detailsRight {
-  max-width: 500px;
+  max-width: 560px;
+}
+
+.detailsRight h2 {
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text-strong);
 }
 
 .price {
-  font-size: 22px;
-  margin: 10px 0;
-  color: var(--primary);
+  font-size: 32px;
+  font-weight: 800;
+  margin: 14px 0 10px;
+  color: var(--text-strong);
 }
 
 .category {
   margin: 5px 0;
+  font-size: 14px;
+  color: var(--text-muted);
 }
 
 .description {
-  margin-top: 10px;
+  margin-top: 16px;
+  line-height: 1.65;
+  color: var(--text-muted);
 }
 
 .linkProduct {
@@ -72,24 +91,36 @@
 
 @media (max-width: 768px) {
   .productDetails {
-    flex-direction: column;
+    grid-template-columns: 1fr;
+    gap: 20px;
     text-align: center;
   }
 
   .detailsLeftImg {
-    width: 100%;
-    height: auto;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .detailsRight {
+    max-width: none;
   }
 }
 
 @media (max-width: 600px) {
   .productDetails {
     margin-top: 10px;
-    gap: 15px;
   }
 
   .detailsLeftImg {
-    max-width: 280px;
+    padding: 16px;
+  }
+
+  .detailsRight h2 {
+    font-size: 24px;
+  }
+
+  .price {
+    font-size: 26px;
   }
 
   .linkProduct {
@@ -116,27 +147,59 @@
   color: var(--text-muted);
 }
 
-.inStock {
-  color: var(--success);
+/* Stock as a small coloured label */
+.inStock,
+.outOfStock {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 14px;
   font-weight: 600;
+}
+
+.inStock {
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+  color: var(--success);
 }
 
 .outOfStock {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
   color: var(--danger);
-  font-weight: 600;
 }
 
+/* Delivery, warranty and returns as chips */
 .facts {
-  margin: 14px 0 0 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  list-style: none;
   color: var(--text-muted);
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 13px;
+}
+
+.facts li {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.actions > * {
+  border-radius: 999px;
 }
 
 .thumbs {
   display: flex;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 12px;
   flex-wrap: wrap;
 }
 
@@ -145,8 +208,8 @@
   height: 64px;
   padding: 4px;
   border: 2px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
+  border-radius: 12px;
+  background: var(--bg-soft);
   cursor: pointer;
 }
 
@@ -189,9 +252,9 @@
     justify-content: center;
   }
 
-  .facts {
-    list-style-position: inside;
-    margin-left: 0;
+  .facts,
+  .actions {
+    justify-content: center;
   }
 
   .reviews {

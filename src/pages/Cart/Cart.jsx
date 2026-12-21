@@ -12,6 +12,7 @@ import {
   Snackbar,
 } from "@mui/material";
 import { addCart, clearCart, deleteCart, removeCart } from "@/store/actions";
+import { getCartCount } from "@/lib/cart";
 import { useT } from "@/i18n";
 import CartItem from "./CartItem";
 import CartSummary from "./CartSummary";
@@ -73,20 +74,26 @@ const Cart = () => {
           </Button>
         </div>
       ) : (
-        <div className={styles.wrapper}>
-          <div className={styles.items}>
-            {cart.map((item) => (
-              <CartItem
-                key={item.id}
-                item={item}
-                onIncrease={handleIncrease}
-                onDecrease={handleDecrease}
-                onRemove={handleRemove}
-              />
-            ))}
-          </div>
+        <div className={styles.page}>
+          <h1 className={styles.heading}>
+            {t("title.cart")} <span>{getCartCount(cart)}</span>
+          </h1>
 
-          <CartSummary items={cart} onClear={() => setConfirmClear(true)} />
+          <div className={styles.wrapper}>
+            <div className={styles.items}>
+              {cart.map((item) => (
+                <CartItem
+                  key={item.id}
+                  item={item}
+                  onIncrease={handleIncrease}
+                  onDecrease={handleDecrease}
+                  onRemove={handleRemove}
+                />
+              ))}
+            </div>
+
+            <CartSummary items={cart} onClear={() => setConfirmClear(true)} />
+          </div>
         </div>
       )}
 

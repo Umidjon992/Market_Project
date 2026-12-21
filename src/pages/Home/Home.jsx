@@ -1,4 +1,8 @@
 import { Button } from "@mui/material";
+import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
+import SellOutlinedIcon from "@mui/icons-material/SellOutlined";
+import ReplayOutlinedIcon from "@mui/icons-material/ReplayOutlined";
+import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
 import { Link } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
@@ -24,6 +28,14 @@ const FEATURED_CATEGORIES = [
 
 const TOP_RATED_COUNT = 8;
 
+// The strip under the hero; the texts are shared with the About page
+const BENEFITS = [
+  { key: "delivery", Icon: LocalShippingOutlinedIcon },
+  { key: "prices", Icon: SellOutlinedIcon },
+  { key: "returns", Icon: ReplayOutlinedIcon },
+  { key: "support", Icon: SupportAgentOutlinedIcon },
+];
+
 const Home = () => {
   const t = useT();
   const categoryName = useCategoryLabel();
@@ -46,16 +58,38 @@ const Home = () => {
           <h1>{t("home.title")}</h1>
           <p>{t("home.subtitle")}</p>
 
-          <Button
-            component={Link}
-            to="/product"
-            variant="contained"
-            sx={{ mt: "5px" }}
-          >
-            {t("home.start")}
-          </Button>
+          <div className={styles.heroActions}>
+            <Button
+              component={Link}
+              to="/product"
+              variant="contained"
+              size="large"
+            >
+              {t("home.start")}
+            </Button>
+            <Button
+              component={Link}
+              to="/product?sort=discount"
+              variant="outlined"
+              color="inherit"
+              size="large"
+            >
+              {t("home.deals")}
+            </Button>
+          </div>
         </div>
       </section>
+
+      <ul className={styles.benefits}>
+        {BENEFITS.map((benefit) => (
+          <li key={benefit.key}>
+            <span className={styles.benefitIcon}>
+              <benefit.Icon />
+            </span>
+            {t(`about.feature.${benefit.key}.title`)}
+          </li>
+        ))}
+      </ul>
 
       <div className={styles.content}>
         {error ? (

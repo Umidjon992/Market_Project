@@ -95,7 +95,7 @@ describe("shopping", () => {
     // Cart
     fireEvent.click(screen.getByRole("link", { name: /cart, items: 2/i }));
     await screen.findByText("Order Summary", {}, WAIT);
-    expect(screen.getByText("$200.00")).toBeTruthy();
+    expect(screen.getAllByText("$200.00")).toHaveLength(2); // line and total
 
     // Checkout: an empty form is not accepted
     fireEvent.click(screen.getByRole("link", { name: "Checkout" }));

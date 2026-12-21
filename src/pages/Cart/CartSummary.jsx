@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Button, ButtonGroup } from "@mui/material";
+import { Button } from "@mui/material";
 import { formatPrice, getCartCount, getCartTotal } from "@/lib/cart";
 import { useT } from "@/i18n";
 import styles from "./Cart.module.css";
@@ -11,23 +11,28 @@ const CartSummary = ({ items, onClear }) => {
   return (
     <div className={styles.summary}>
       <h2>{t("cart.summary")}</h2>
-      <div>
-        <span>{t("cart.totalItems")}</span>{" "}
+      <div className={styles.row}>
+        <span>{t("cart.totalItems")}</span>
         <strong>{getCartCount(items)}</strong>
       </div>
-      <div>
-        <span>{t("cart.totalPrice")}</span>{" "}
+      <div className={`${styles.row} ${styles.total}`}>
+        <span>{t("cart.totalPrice")}</span>
         <strong>{formatPrice(getCartTotal(items))}</strong>
       </div>
 
-      <ButtonGroup sx={{ mt: 2 }}>
-        <Button variant="contained" component={Link} to="/checkout">
-          {t("cart.checkout")}
-        </Button>
-        <Button color="error" onClick={onClear}>
-          {t("cart.clearAll")}
-        </Button>
-      </ButtonGroup>
+      <Button
+        variant="contained"
+        size="large"
+        fullWidth
+        component={Link}
+        to="/checkout"
+        sx={{ mt: 2.5, borderRadius: 999 }}
+      >
+        {t("cart.checkout")}
+      </Button>
+      <Button color="error" fullWidth onClick={onClear} sx={{ mt: 1 }}>
+        {t("cart.clearAll")}
+      </Button>
     </div>
   );
 };

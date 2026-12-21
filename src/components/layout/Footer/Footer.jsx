@@ -8,20 +8,28 @@ const Footer = () => {
 
   return (
     <footer className={styles.footer}>
-      <h3 className={styles.name}>FastExpress</h3>
+      <div className={styles.top}>
+        <div>
+          <Link to="/" className={styles.name}>
+            FastExpress
+          </Link>
+          <p className={styles.tagline}>{t("home.subtitle")}</p>
+        </div>
+
+        <ul className={styles.nav}>
+          {navLinks.map((item) => (
+            <li key={item.to}>
+              <Link to={item.to} className={styles.link}>
+                {t(item.key)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <p className={styles.copyright}>
         © {new Date().getFullYear()} FastExpress. {t("footer.rights")}
       </p>
-
-      <ul className={styles.nav}>
-        {navLinks.map((item) => (
-          <li key={item.to}>
-            <Link to={item.to} className={styles.link}>
-              {t(item.key)}
-            </Link>
-          </li>
-        ))}
-      </ul>
     </footer>
   );
 };

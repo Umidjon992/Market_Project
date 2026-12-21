@@ -48,6 +48,7 @@ export default {
   "home.title": "Welcome to FastExpress",
   "home.subtitle": "Everything you need, delivered fast",
   "home.start": "Get Started",
+  "home.deals": "See the discounts",
   "home.error":
     "Could not load products. Check your connection and reload the page.",
   "home.byCategory": "Shop by category",

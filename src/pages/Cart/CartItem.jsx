@@ -27,18 +27,20 @@ const CartItem = ({ item, onIncrease, onDecrease, onRemove }) => {
         <h3>
           <Link to={`/product/${item.id}`}>{item.title}</Link>
         </h3>
-        <p className={styles.price}>
-          {formatPrice(item.price)}{" "}
-          <span className={styles.qty}>× {item.qty}</span>
+        <p className={styles.unitPrice}>
+          {formatPrice(item.price)} × {item.qty}
         </p>
 
-        <ButtonGroup sx={{ mt: 1 }}>
+        <ButtonGroup size="small" sx={{ mt: 1.5 }}>
           <Button
             aria-label={t("cart.decrease")}
             disabled={item.qty <= 1}
             onClick={() => onDecrease(item)}
           >
             -
+          </Button>
+          <Button disableRipple sx={{ pointerEvents: "none" }}>
+            {item.qty}
           </Button>
           <Button
             aria-label={t("cart.increase")}
@@ -56,13 +58,18 @@ const CartItem = ({ item, onIncrease, onDecrease, onRemove }) => {
         )}
       </div>
 
-      <IconButton
-        className={styles.remove}
-        aria-label={t("cart.removeItem", { title: item.title })}
-        onClick={() => onRemove(item)}
-      >
-        <DeleteOutlineIcon />
-      </IconButton>
+      <div className={styles.side}>
+        <IconButton
+          className={styles.remove}
+          aria-label={t("cart.removeItem", { title: item.title })}
+          onClick={() => onRemove(item)}
+        >
+          <DeleteOutlineIcon />
+        </IconButton>
+        <strong className={styles.lineTotal}>
+          {formatPrice(item.price * item.qty)}
+        </strong>
+      </div>
     </div>
   );
 };
